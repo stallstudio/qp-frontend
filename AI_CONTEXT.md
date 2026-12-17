@@ -1017,15 +1017,15 @@ n'indiqueraient jamais où aller.
 > pour la couche navigateur (permission « notifications », `PushSubscription`,
 > `/api/user/push`, `hooks/usePushNotifications`, service worker, VAPID).
 
-- **Alertes : desktop dans l'onglet, mobile après installation.**
+- **Alertes : desktop et Android dans l'onglet, iOS après installation.**
   `alert-section.tsx` applique la matrice via `hooks/usePwaInstall.ts`
   (+ `lib/pwa.ts`, singleton qui capte `beforeinstallprompt`/`appinstalled` et
   détecte standalone/plateforme). Le Web Push marche dans l'onglet sur **desktop**
   (Chrome/Edge/Firefox/Safari) et Android Chrome ; seul **iOS** l'impose en PWA.
-  Choix produit retenu : **desktop → formulaire direct** ; **mobile non installé
-  (iOS/Android) → écran d'installation** (bouton si `beforeinstallprompt`, sinon
-  instructions iOS/Android) ; non connecté → CTA connexion (`AuthDialog`) ;
-  connecté (desktop, ou PWA mobile) → stepper (édition du seuil aussi possible
+  Choix produit retenu : **desktop et Android → formulaire direct** ; **iOS non
+  installé → écran d'installation** (instructions Partager → « Sur l'écran
+  d'accueil ») ; non connecté → CTA connexion (`AuthDialog`) ;
+  connecté (desktop, Android, ou PWA iOS) → stepper (édition du seuil aussi possible
   depuis le profil) + voir/modifier/supprimer (routes `/api/user/alerts`). Les
   seuils sont une **séquence non uniforme** `0, 1, 5, 10, 15 … 120`
   (`lib/alert-thresholds.ts`) : `number-stepper.tsx` accepte un prop `values`

@@ -10,11 +10,15 @@ import type { PwaPlatform, PromptInstall } from "@/lib/pwa";
 import AuthDialog from "@/components/auth/auth-dialog";
 
 // Garde COMMUN aux sections de notifications (alertes de temps d'attente ET
-// rappels de spectacles) : gère la séquence « installer la PWA (mobile non
+// rappels de spectacles) : gère la séquence « installer la PWA (iOS non
 // installé) → se connecter → contenu ». Les notifications Web Push marchent dans
 // l'onglet sur desktop/Android sans installation ; seul iOS l'impose (Safari ne
-// délivre le push qu'en PWA), d'où l'écran d'installation UNIQUEMENT sur mobile
+// délivre le push qu'en PWA), d'où l'écran d'installation UNIQUEMENT sur iOS
 // non installé.
+// ⚠️ Ne PAS l'étendre à Android : quand Chrome ne peut pas installer l'appli
+// (pas de WebAPK possible sur l'appareil), il ne propose qu'un « raccourci » qui
+// s'ouvre dans un onglet, donc jamais en standalone — l'utilisateur restait
+// bloqué sur cet écran sans aucun moyen de créer une alerte.
 export default function NotificationGate({
   children,
   signInIntro,
@@ -41,7 +45,7 @@ export default function NotificationGate({
     );
   }
 
-  if (!isStandalone && platform !== "desktop") {
+  if (!isStandalone && platform === "ios") {
     return (
       <InstallPrompt
         platform={platform}
