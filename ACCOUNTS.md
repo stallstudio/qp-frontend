@@ -37,7 +37,11 @@ comptes de l'admin panel, qui vivent dans l'autre base.
 - Sessions en base (`sessions`) via `@auth/prisma-adapter`.
 - Config : [`auth.ts`](auth.ts) · route : `app/api/auth/[...nextauth]/route.ts`.
 - Email magic link : [`emails/magic-link.tsx`](emails/magic-link.tsx) — réutilise
-  l'architecture des templates de l'admin (react-email + Resend).
+  l'architecture des templates de l'admin (react-email + Resend). Traduit dans
+  les 14 langues du site ; la langue est celle de la page d'où la connexion est
+  demandée (`callbackUrl`), puis le cookie `NEXT_LOCALE`, puis l'anglais
+  (voir `detectEmailLocale` dans `auth.ts`). Ajouter une langue au site =
+  l'ajouter aussi dans `translations` de ce modèle.
 
 ### Synchronisation (compte prime)
 
