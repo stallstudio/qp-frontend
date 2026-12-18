@@ -125,7 +125,9 @@ function isAuthorized(request: NextRequest): boolean {
   return request.nextUrl.searchParams.get("key") === secret;
 }
 
-const DEFAULT_LOCALE = "fr";
+// Compte sans langue enregistrée : anglais, comme le repli des messages
+// (lib/alert-messages.ts), plutôt que la locale par défaut du site (français).
+const DEFAULT_LOCALE = "en";
 
 // Créneau publié par la source (`wait_times.timeSlot`, JSON), ou null.
 function readTimeSlot(json: unknown): TimeSlot | null {

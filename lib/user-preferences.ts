@@ -16,7 +16,9 @@ export interface UserPreferences {
 }
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
-  locale: routing.defaultLocale,
+  // Anglais tant que le navigateur n'a pas enregistré la langue de sa page
+  // (premier login) : jamais le français par défaut pour un compte étranger.
+  locale: "en",
   theme: "system",
   timeFormat: "24h",
   temperatureUnit: "celsius",
