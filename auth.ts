@@ -15,9 +15,32 @@ import { routing } from "@/i18n/routing";
 //    l'architecture d'emails de l'administration)
 // Sessions stockées en base UTILISATEURS via le PrismaAdapter (table sessions).
 
-// Détecte la langue de l'email depuis le cookie next-intl posé côté site, pour
-// envoyer le magic link dans la langue de navigation (fallback: locale par défaut).
-async function detectEmailLocale(): Promise<string> {
+// Langue de la page d'où la connexion a été demandée. Le formulaire passe l'URL
+// de la page en `callbackUrl` (toujours préfixée `/{locale}/`), et Auth.js la
+// recopie dans le lien de connexion : on en lit le premier segment.
+function localeFromSignInUrl(url: string): string | undefined {
+  try {
+    const callbackUrl = new URL(url).searchParams.get("callbackUrl");
+    if (!callbackUrl) return undefined;
+    const segment = new URL(callbackUrl, url).pathname.split("/")[1];
+    return routing.locales.includes(
+      segment as (typeof routing.locales)[number],
+    )
+      ? segment
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Détecte la langue de l'email : d'abord la langue de la page (callbackUrl),
+// puis le cookie next-intl, enfin l'anglais.
+// ⚠️ Le cookie seul ne suffit pas : next-intl v4 ne pose `NEXT_LOCALE` que si la
+// langue de la page diffère de celle du navigateur. Un visiteur anglophone sur
+// `/en/…` n'a donc pas de cookie, et recevait l'email en français (défaut).
+async function detectEmailLocale(url: string): Promise<string> {
+  const pageLocale = localeFromSignInUrl(url);
+  if (pageLocale) return pageLocale;
   try {
     const store = await cookies();
     const cookieLocale = store.get("NEXT_LOCALE")?.value;
@@ -28,9 +51,11 @@ async function detectEmailLocale(): Promise<string> {
       return cookieLocale;
     }
   } catch {
-    // cookies() indisponible hors requête : on retombe sur la locale par défaut.
+    // cookies() indisponible hors requête : on retombe sur l'anglais.
   }
-  return routing.defaultLocale;
+  // Langue inconnue : anglais, compris par le plus de visiteurs (pas la locale
+  // par défaut du site, le français).
+  return "en";
 }
 
 // Google renvoie le nom COMPLET (« Prénom Nom »). On ne conserve que le prénom
@@ -82,7 +107,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // Lien de connexion valable 30 minutes.
       maxAge: 60 * 30,
       async sendVerificationRequest({ identifier: email, url }) {
-        const locale = await detectEmailLocale();
+        const locale = await detectEmailLocale(url);
         // On rend l'email en HTML nous-mêmes (import statique de `render`) plutôt
         // que de passer `react:` à Resend, dont le rendu interne repose sur un
         // require dynamique que le bundler Next n'inclut pas.
