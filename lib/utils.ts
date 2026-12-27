@@ -28,13 +28,18 @@ export function getParkStatus(openingHours: OpeningHour[]): ParkStatus {
     return "unknown";
   }
 
-  // Sold-out days: park is open but tickets are sold out (no hours exposed)
+  // Jour complet : le parc est ouvert, mais la source ne donne pas d'horaires.
+  // ⚠️ Ne vaut que si AUCUNE ligne n'en porte. Dès qu'un horaire est connu, c'est
+  // lui qui décide — sinon le parc reste « Ouvert » jusqu'à minuit (Walibi
+  // Belgium, 2026-12-27 : 11:00 - 19:00, encore ouvert à 23:51).
   const hasSoldOut = openingHours.some((hour) => hour.type === "sold_out");
+  let hasHours = false;
 
   for (const hour of openingHours) {
     if (!hour.openTime || !hour.closeTime) {
       continue;
     }
+    hasHours = true;
 
     const openTime = DateTime.fromISO(hour.openTime, { zone: "UTC" });
     const closeTime = DateTime.fromISO(hour.closeTime, { zone: "UTC" });
@@ -44,7 +49,7 @@ export function getParkStatus(openingHours: OpeningHour[]): ParkStatus {
     }
   }
 
-  if (hasSoldOut) {
+  if (hasSoldOut && !hasHours) {
     return "open";
   }
 
