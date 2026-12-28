@@ -177,15 +177,33 @@ function TrainShape({ color }: { color: ExpressTrain["color"] }) {
   });
 }
 
-// Une position arrive toutes les 15 s environ par train. Il glisse jusqu'à elle
-// pendant le temps qui sépare les deux dernières, borné.
-const GLIDE_MIN_MS = 6_000;
-const GLIDE_MAX_MS = 25_000;
+/**
+ * Une position arrive toutes les 15 s par train, et il glisse jusqu'à elle en un
+ * peu plus : il n'attend pas la suivante à l'arrêt. ⚠️ Pas selon le temps écoulé
+ * depuis la précédente : au départ d'une gare, il traînait à quai.
+ */
+const GLIDE_MS = 17_000;
 
-type Glide = { from: number; to: number; start: number; duration: number };
+/**
+ * À l'ouverture, une seule position est connue : le train part d'un peu avant et
+ * la rejoint, au lieu d'attendre la suivante immobile. C'est un trajet à sa vitesse
+ * ordinaire, 0,12 % du tour par seconde.
+ */
+const APPROACH = LOOP_LENGTH * 0.02;
 
-const positionOf = ({ from, to, start, duration }: Glide, at: number) =>
-  from + (to - from) * Math.min(1, (at - start) / duration);
+/** Les lectures arrivent toutes les 5 s. Au-delà, l'onglet était caché. */
+const RESUMED_AFTER_MS = 20_000;
+
+type Glide = {
+  /** La position reçue, pour reconnaître la suivante. */
+  received: number;
+  from: number;
+  to: number;
+  start: number;
+};
+
+const positionOf = ({ from, to, start }: Glide, at: number) =>
+  from + (to - from) * Math.min(1, (at - start) / GLIDE_MS);
 
 /**
  * Les trains de l'EP-Express en direct, à la place du graphique dans la fiche
@@ -234,37 +252,51 @@ export default function ExpressTrainSection({
   const nextTrainId = next?.trainId ?? null;
   const reported = useRef("");
 
-  // Un nouveau relevé : chaque train reçoit sa prochaine destination.
-  const key = located.map((train) => `${train.id}:${train.distance}`).join("|");
+  // Une lecture : chaque train qui a bougé reçoit sa prochaine destination.
+  const readAt = useRef(-Infinity);
   useEffect(() => {
+    if (!live) return;
     const now = performance.now();
+    // ⚠️ De retour d'un onglet caché, rien n'a été lu entre-temps : les trains
+    // sont replacés comme à l'ouverture. Partis de leur ancienne place, ils
+    // restaient dessinés dans une gare déjà quittée.
+    const resumed = now - readAt.current > RESUMED_AFTER_MS;
+    readAt.current = now;
     const seen = new Set<number>();
     for (const { id, distance } of located) {
       seen.add(id);
-      const glide = glides.current.get(id);
-      if (glide && wrap(glide.to) === distance) continue;
-      const current = glide ? positionOf(glide, now) : distance;
-      const ahead = wrap(distance - current);
+      const glide = resumed ? undefined : glides.current.get(id);
+      if (glide?.received === distance) continue;
+      const current = glide && positionOf(glide, now);
+      const ahead = current === undefined ? 0 : wrap(distance - current);
       // Légèrement derrière : le GPS qui tremble à quai, le train ne recule
-      // pas. Loin devant : un relevé manqué, il s'y place d'un coup.
+      // pas. Loin devant : un relevé manqué, il s'y replace.
       const behind = ahead > LOOP_LENGTH * 0.9;
       const far = !behind && ahead > LOOP_LENGTH * 0.3;
-      const from = far ? distance : current;
+      if (!glide || current === undefined || far) {
+        // Un train à quai ne roule pas.
+        const approach = stationNear(distance) ? 0 : APPROACH;
+        glides.current.set(id, {
+          received: distance,
+          from: distance - approach,
+          to: distance,
+          start: now,
+        });
+        continue;
+      }
       glides.current.set(id, {
-        from,
-        to: behind ? current : far ? distance : current + ahead,
+        received: distance,
+        from: current,
+        to: behind ? current : current + ahead,
         start: now,
-        duration: glide
-          ? Math.min(GLIDE_MAX_MS, Math.max(GLIDE_MIN_MS, now - glide.start))
-          : 1,
       });
     }
     for (const id of glides.current.keys()) {
       if (!seen.has(id)) glides.current.delete(id);
     }
-    // `key` résume `located`, recalculé à chaque rendu.
+    // `located` se déduit de `live`, recalculé à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [live]);
 
   useEffect(() => {
     let frame = 0;
@@ -357,7 +389,7 @@ export default function ExpressTrainSection({
         )}
       </div>
 
-      <div className="relative rounded-2xl border bg-muted/40 px-2 py-2.5">
+      <div className="relative rounded-3xl border bg-muted/40 px-2 py-2.5">
         <div
           className={cn("relative", message && "opacity-35")}
           style={{ aspectRatio: `${STAGE.width} / ${STAGE.height}` }}
