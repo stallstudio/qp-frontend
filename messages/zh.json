@@ -565,6 +565,19 @@
     "created": "已为 {ride} 创建提醒",
     "createError": "无法创建提醒。"
   },
+  "expressTrain": {
+    "next": "下一班列车",
+    "title": "EP-Express 实时",
+    "atPlatform": "停靠中",
+    "following": "后续列车：",
+    "idle": "目前没有列车运行",
+    "unavailable": "暂时无法获取列车位置",
+    "mapLabel": "EP-Express 线路图：列车位置及各站下一班到达时间",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "希腊",
+    "spain": "西班牙",
+    "hotels": "酒店"
+  },
   "attractionDetail": {
     "openFor": "查看 {ride} 的详情",
     "chartToday": "今天",

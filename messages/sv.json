@@ -565,6 +565,19 @@
     "created": "Avisering skapad för {ride}",
     "createError": "Aviseringen kunde inte skapas."
   },
+  "expressTrain": {
+    "next": "Nästa tåg om",
+    "title": "EP-Express live",
+    "atPlatform": "Vid perrongen",
+    "following": "Följande tåg:",
+    "idle": "Inga tåg i trafik",
+    "unavailable": "Tågens position är inte tillgänglig",
+    "mapLabel": "Karta över EP-Express: tågens position och nästa ankomst vid varje station",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Grekland",
+    "spain": "Spanien",
+    "hotels": "Hotell"
+  },
   "attractionDetail": {
     "openFor": "Visa detaljer för {ride}",
     "chartToday": "I dag",

@@ -981,6 +981,22 @@ réglage et tant que l'alerte est active : `AlertSection` le remonte au popup
 existante est donc chargée dès l'ouverture du popup, plus au dépliage — c'est
 elle qui décide si la ligne repliée affiche « Alerte active ».
 
+⚠️ **Les quatre gares de l'EP-Express d'Europa-Park** (`WaitTime.trainStation`,
+2026-12-28) montrent les trains en direct (`express-train-section.tsx`) à la
+place du graphique, sans alerte de seuil. `useExpressTrain` relit
+`/api/park/europa-park/express-train` toutes les 5 s, fiche ouverte et visible.
+La géométrie et les règles sont dans `lib/express-train.ts` :
+
+- **Le tracé est le vrai**, relevé au GPS sur un tour : ne pas le lisser. C'est
+  le TRAIN qui s'y adapte, articulé comme un tram, avec un angle borné entre
+  deux voitures. Boucle couchée : Alexanderplatz à gauche, Hôtels à droite,
+  comme dans l'app du parc.
+- **L'ordre des trains vient du GPS**, jamais des annonces, parfois fausses. Une
+  annonce impossible vu la distance devient une estimation, « ~4 min ».
+- **« À quai » se décide sur le train DESSINÉ** (`stationNear`), dans une zone
+  et non à l'arrêt complet : à quai, un train avance encore de quelques mètres.
+- La couleur des trains est celle du flux du parc, dans des teintes du site.
+
 ⚠️ **Les popups SPECTACLE et POI ont suivi le 2026-10-07**, même grammaire :
 `StatStrip` / `Stat` (`live-stats.tsx`) pour le bandeau — prochaine séance,
 durée, séances restantes pour un spectacle ; état et « Ferme à » pour un accès

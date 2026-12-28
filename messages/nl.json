@@ -565,6 +565,19 @@
     "created": "Melding aangemaakt voor {ride}",
     "createError": "De melding kon niet worden aangemaakt."
   },
+  "expressTrain": {
+    "next": "Volgende trein over",
+    "title": "EP-Express live",
+    "atPlatform": "Op het station",
+    "following": "Volgende treinen:",
+    "idle": "Er rijden geen treinen",
+    "unavailable": "Positie van de treinen niet beschikbaar",
+    "mapLabel": "Kaart van de EP-Express: positie van de treinen en volgende aankomst per station",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Griekenland",
+    "spain": "Spanje",
+    "hotels": "Hotels"
+  },
   "attractionDetail": {
     "openFor": "Details van {ride} bekijken",
     "chartToday": "Vandaag",

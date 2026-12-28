@@ -565,6 +565,19 @@
     "created": "{ride} の通知を作成しました",
     "createError": "通知を作成できませんでした。"
   },
+  "expressTrain": {
+    "next": "次の列車まで",
+    "title": "EP-Express ライブ",
+    "atPlatform": "停車中",
+    "following": "その次の列車:",
+    "idle": "運行中の列車はありません",
+    "unavailable": "列車の位置情報を取得できません",
+    "mapLabel": "EP-Expressの路線図：列車の現在位置と各駅の次の到着",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "ギリシャ",
+    "spain": "スペイン",
+    "hotels": "ホテル"
+  },
   "attractionDetail": {
     "openFor": "{ride} の詳細を見る",
     "chartToday": "今日",

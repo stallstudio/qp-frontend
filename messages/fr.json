@@ -565,6 +565,19 @@
     "created": "Alerte créée pour {ride}",
     "createError": "La création de l'alerte a échoué."
   },
+  "expressTrain": {
+    "next": "Prochain train dans",
+    "title": "EP-Express en direct",
+    "atPlatform": "À quai",
+    "following": "Trains suivants :",
+    "idle": "Aucun train en circulation",
+    "unavailable": "Position des trains indisponible",
+    "mapLabel": "Plan de l'EP-Express : position des trains et prochain passage dans chaque gare",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Grèce",
+    "spain": "Espagne",
+    "hotels": "Hôtels"
+  },
   "attractionDetail": {
     "openFor": "Voir le détail de {ride}",
     "chartToday": "Aujourd'hui",

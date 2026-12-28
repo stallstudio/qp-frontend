@@ -565,6 +565,19 @@
     "created": "Đã tạo nhắc nhở cho {ride}",
     "createError": "Không tạo được nhắc nhở."
   },
+  "expressTrain": {
+    "next": "Tàu tiếp theo sau",
+    "title": "EP-Express trực tiếp",
+    "atPlatform": "Tại ga",
+    "following": "Các chuyến tiếp theo:",
+    "idle": "Không có tàu nào đang chạy",
+    "unavailable": "Không có thông tin vị trí tàu",
+    "mapLabel": "Bản đồ EP-Express: vị trí tàu và chuyến đến tiếp theo tại mỗi ga",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Hy Lạp",
+    "spain": "Tây Ban Nha",
+    "hotels": "Khách sạn"
+  },
   "attractionDetail": {
     "openFor": "Xem chi tiết {ride}",
     "chartToday": "Hôm nay",

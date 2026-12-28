@@ -565,6 +565,19 @@
     "created": "Notifikation oprettet for {ride}",
     "createError": "Notifikationen kunne ikke oprettes."
   },
+  "expressTrain": {
+    "next": "Næste tog om",
+    "title": "EP-Express live",
+    "atPlatform": "Ved perronen",
+    "following": "Næste tog:",
+    "idle": "Ingen tog kører",
+    "unavailable": "Togenes position er ikke tilgængelig",
+    "mapLabel": "Kort over EP-Express: togenes position og næste ankomst på hver station",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Grækenland",
+    "spain": "Spanien",
+    "hotels": "Hoteller"
+  },
   "attractionDetail": {
     "openFor": "Se detaljer for {ride}",
     "chartToday": "I dag",

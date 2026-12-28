@@ -565,6 +565,19 @@
     "created": "Оповещение создано: {ride}",
     "createError": "Не удалось создать оповещение."
   },
+  "expressTrain": {
+    "next": "Следующий поезд через",
+    "title": "EP-Express онлайн",
+    "atPlatform": "На станции",
+    "following": "Следующие поезда:",
+    "idle": "Поезда не ходят",
+    "unavailable": "Положение поездов недоступно",
+    "mapLabel": "Схема EP-Express: положение поездов и ближайшее прибытие на каждую станцию",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Греция",
+    "spain": "Испания",
+    "hotels": "Отели"
+  },
   "attractionDetail": {
     "openFor": "Подробнее: {ride}",
     "chartToday": "Сегодня",

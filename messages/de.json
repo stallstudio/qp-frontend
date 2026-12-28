@@ -565,6 +565,19 @@
     "created": "Benachrichtigung für {ride} erstellt",
     "createError": "Die Benachrichtigung konnte nicht erstellt werden."
   },
+  "expressTrain": {
+    "next": "Nächster Zug in",
+    "title": "EP-Express live",
+    "atPlatform": "Am Gleis",
+    "following": "Folgende Züge:",
+    "idle": "Keine Züge unterwegs",
+    "unavailable": "Zugpositionen nicht verfügbar",
+    "mapLabel": "EP-Express-Plan: Position der Züge und nächste Ankunft an jeder Station",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "Griechenland",
+    "spain": "Spanien",
+    "hotels": "Hotels"
+  },
   "attractionDetail": {
     "openFor": "Details zu {ride} ansehen",
     "chartToday": "Heute",

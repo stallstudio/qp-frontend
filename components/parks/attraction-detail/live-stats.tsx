@@ -6,6 +6,7 @@ import { MinuteUnit } from "@/components/ui/minute-unit";
 import { DateTime } from "luxon";
 import { useTimeFormat } from "@/hooks/useTimeFormat";
 import { cn, getLuxonFormat } from "@/lib/utils";
+import { formatTrainMinutes, type NextTrain } from "@/lib/express-train";
 import { formatWaitMinutes, type WaitCap } from "@/lib/wait-time-cap";
 import type { PoiHoursSlot } from "@/types/poiHours";
 import type { QueueTime } from "@/types/waitTime";
@@ -89,13 +90,18 @@ export default function LiveStats({
   hours,
   waitCap,
   showWait = true,
+  nextTrain,
   children,
 }: LiveStatsInput & {
   waitCap: WaitCap | null;
+  // Une gare de l'EP-Express : le prochain train, à la place de l'attente.
+  // `null` = aucun annoncé, non fourni = ce n'est pas une gare.
+  nextTrain?: NextTrain | null;
   children?: React.ReactNode;
 }) {
   const t = useTranslations("attractionDetail");
   const tStatus = useTranslations("attractionStatus");
+  const tTrain = useTranslations("expressTrain");
   const { is12Hour } = useTimeFormat();
   const format = getLuxonFormat(is12Hour);
 
@@ -119,8 +125,25 @@ export default function LiveStats({
       {queue && showWait && (
         // Une file à créneau (Disney Premier Access) n'a pas d'attente : la
         // case dit ce qu'elle montre.
-        <Stat label={queue.timeSlot ? t("liveSlot") : t("liveWait")}>
-          {queue.timeSlot ? (
+        <Stat
+          label={
+            nextTrain !== undefined
+              ? tTrain("next")
+              : queue.timeSlot
+                ? t("liveSlot")
+                : t("liveWait")
+          }
+        >
+          {nextTrain != null ? (
+            // Sans couleur d'attente : quatre minutes avant un train ne sont
+            // ni bonnes ni mauvaises.
+            <span className="text-[26px] leading-7 font-bold tabular-nums whitespace-nowrap">
+              {formatTrainMinutes(nextTrain)}
+              <span className="ml-0.5 text-sm font-semibold">
+                <MinuteUnit />
+              </span>
+            </span>
+          ) : queue.timeSlot ? (
             // File virtuelle : un créneau de passage, pas une durée.
             <span className="text-[15px] font-semibold leading-7 whitespace-nowrap text-sky-600 dark:text-sky-400">
               {slotTime(queue.timeSlot.start)}–{slotTime(queue.timeSlot.end)}

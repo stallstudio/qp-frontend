@@ -12,7 +12,9 @@ import {
 } from "@/components/ui/dialog";
 import { DETAIL_DIALOG_CLASS } from "@/lib/detail-dialog";
 import type { WaitTime } from "@/types/waitTime";
+import { useExpressTrain } from "@/hooks/useExpressTrain";
 import { useRideHistory } from "@/hooks/useRideHistory";
+import { nextTrains, type DockedTrains } from "@/lib/express-train";
 import { getPrimaryQueue } from "@/lib/poi-list";
 import { CHARTED_QUEUE_TYPES, STANDBY_QUEUE } from "@/lib/queue-types";
 import { MACK_WAIT_CAP } from "@/lib/wait-time-cap";
@@ -25,6 +27,7 @@ import PoiFacts, {
 } from "./poi-facts";
 import AlertSection from "./alert-section";
 import ChartSection from "./chart-section";
+import ExpressTrainSection from "./express-train-section";
 import { usePoiHoursOf } from "@/components/parks/poi-hours-context";
 import { useCommunicatesTimes } from "@/components/parks/timed-kinds-context";
 
@@ -74,6 +77,10 @@ type AttractionDetailDialogProps = {
 // attractions. Ni graphique ni alerte, juste la ligne qui le dit — voir
 // `lib/timed-kinds.ts` de l'API Dispatch, et pourquoi le verdict de l'historique n'y suffisait
 // pas.
+//
+// ⚠️ **Les gares de l'EP-Express d'Europa-Park** (`trainStation`, 2026-12-28) :
+// un train qui passe n'est pas une file. Le schéma des trains en direct remplace
+// le graphique, et l'alerte de seuil disparaît — celle de réouverture reste.
 export default function AttractionDetailDialog({
   target,
   parkIdentifier,
@@ -99,6 +106,14 @@ export default function AttractionDetailDialog({
   // Le parc publie-t-il des temps d'attente ? Sans eux, une attraction n'a
   // qu'un état : rien à tracer, rien à surveiller.
   const timed = useCommunicatesTimes("ride");
+  const station = isStandby ? target?.trainStation : undefined;
+  const trainLive = useExpressTrain(parkIdentifier, station !== undefined);
+  // Les trains à quai, remontés par le schéma : c'est lui qui les fait avancer.
+  const [docked, setDocked] = useState<DockedTrains>({});
+  const nextTrain =
+    station && trainLive
+      ? nextTrains(trainLive, station, docked)[0]
+      : undefined;
   // Les heures du jour, quand la page de parc les a (voir `PoiHoursProvider`).
   const hours = usePoiHoursOf(target?.rideId);
   // Peur et prix d'une maison hantée : dans le bandeau s'ils y tiennent, dans
@@ -123,7 +138,7 @@ export default function AttractionDetailDialog({
     chronicallyUnavailable,
   } = useRideHistory(
     parkIdentifier,
-    target && charted && tracked && timed ? target.rideId : null,
+    target && charted && tracked && timed && !station ? target.rideId : null,
     queueType,
   );
 
@@ -220,6 +235,7 @@ export default function AttractionDetailDialog({
                     // on garde le défaut des listes (`getWaitTimeBadge`).
                     waitCap={history ? history.meta.waitCap : MACK_WAIT_CAP}
                     showWait={timed}
+                    nextTrain={station && (nextTrain ?? null)}
                   >
                     {factsInStrip && poiFactStats(facts)}
                   </LiveStats>
@@ -245,7 +261,7 @@ export default function AttractionDetailDialog({
                   elle tombait sous la ligne de flottaison sur un iPhone, et
                   rien ne disait qu'elle existait. C'est la seule action du
                   popup, le reste se lit. */}
-                {tracked && (
+                {tracked && !(station && currentStatus === "open") && (
                   <AlertSection
                     rideId={target.rideId}
                     rideName={target.rideName}
@@ -267,7 +283,16 @@ export default function AttractionDetailDialog({
                   />
                 )}
 
-                {charted && tracked && timed && (
+                {station && (
+                  <ExpressTrainSection
+                    station={station}
+                    live={trainLive}
+                    docked={docked}
+                    onDockedChange={setDocked}
+                  />
+                )}
+
+                {charted && tracked && timed && !station && (
                   <ChartSection
                     data={history}
                     loading={historyLoading}

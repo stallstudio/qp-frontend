@@ -565,6 +565,19 @@
     "created": "{ride} 알림을 만들었습니다",
     "createError": "알림을 만들지 못했습니다."
   },
+  "expressTrain": {
+    "next": "다음 열차까지",
+    "title": "EP-Express 실시간",
+    "atPlatform": "정차 중",
+    "following": "이후 열차:",
+    "idle": "운행 중인 열차가 없습니다",
+    "unavailable": "열차 위치를 확인할 수 없습니다",
+    "mapLabel": "EP-Express 노선도: 열차 위치와 역별 다음 도착 시간",
+    "alexanderplatz": "Alexanderplatz",
+    "greece": "그리스",
+    "spain": "스페인",
+    "hotels": "호텔"
+  },
   "attractionDetail": {
     "openFor": "{ride} 상세 보기",
     "chartToday": "오늘",
