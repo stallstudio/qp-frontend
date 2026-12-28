@@ -12,6 +12,7 @@ import {
   LOOP_PATH,
   nextTrains,
   pointAt,
+  sinceStation,
   STAGE,
   STATION_DISTANCES,
   stationNear,
@@ -274,8 +275,9 @@ export default function ExpressTrainSection({
       const behind = ahead > LOOP_LENGTH * 0.9;
       const far = !behind && ahead > LOOP_LENGTH * 0.3;
       if (!glide || current === undefined || far) {
-        // Un train à quai ne roule pas.
-        const approach = stationNear(distance) ? 0 : APPROACH;
+        // Jamais d'avant la dernière gare : un train qui vient d'en repartir s'y
+        // redessinait. À quai, il ne bouge pas.
+        const approach = Math.min(APPROACH, sinceStation(distance));
         glides.current.set(id, {
           received: distance,
           from: distance - approach,

@@ -196,6 +196,15 @@ export function stationNear(distance: number): TrainStation | null {
   return null;
 }
 
+/** La voie parcourue depuis la sortie de la dernière gare. 0 à quai. */
+export function sinceStation(distance: number): number {
+  if (stationNear(distance)) return 0;
+  const gaps = Object.values(STATION_DISTANCES).map((stop) =>
+    wrap(distance - stop),
+  );
+  return Math.min(...gaps) - PLATFORM;
+}
+
 /** Le train arrêté à chaque gare, tel que le schéma le montre. */
 export type DockedTrains = Partial<Record<TrainStation, number>>;
 
