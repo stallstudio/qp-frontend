@@ -134,7 +134,7 @@ export const config = {
   matcher: [
     "/",
     "/parks/:path*",
-    "/(fr|en|de|ja|es|nl|it|ko|vi|sv|pl|zh|da|pt)/:path*",
+    "/(fr|en|de|ja|es|nl|it|ko|vi|sv|pl|zh|da|pt|ru)/:path*",
     "/((?!api|_next|_vercel|.*\\..*).*)",
   ],
 };

@@ -17,6 +17,7 @@ export const routing = defineRouting({
     "zh",
     "da",
     "pt",
+    "ru",
   ],
   defaultLocale: "fr",
   localePrefix: "always",

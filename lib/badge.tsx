@@ -1,5 +1,6 @@
 import { TimeSlot, WaitRange, WaitTimeStatus } from "@/types/waitTime";
 import { DateTime } from "luxon";
+import { MinuteUnit } from "@/components/ui/minute-unit";
 import { getLuxonFormat } from "@/lib/utils";
 import type { ReactNode } from "react";
 import {
@@ -50,9 +51,13 @@ function getWaitTimeBadge(
     <span
       className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${colorClass}`}
     >
-      {waitTime === -1
-        ? unavailableLabel
-        : `${formatWaitMinutes(waitTime, cap, range)} min`}
+      {waitTime === -1 ? (
+        unavailableLabel
+      ) : (
+        <>
+          {formatWaitMinutes(waitTime, cap, range)} <MinuteUnit />
+        </>
+      )}
     </span>
   );
 }

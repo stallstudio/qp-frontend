@@ -52,7 +52,7 @@ Queue Park (`DISPATCH_API_KEY`). Le client unique est **`lib/dispatch.ts`**.
 
 - **Next.js 15** (App Router, `--turbopack`), **React 19**, **TypeScript**.
 - **Tailwind CSS v4** (config dans `app/globals.css`, pas de `tailwind.config`).
-- **next-intl v4** pour l'i18n (14 langues, defaultLocale `fr`, préfixe d'URL
+- **next-intl v4** pour l'i18n (15 langues, defaultLocale `fr`, préfixe d'URL
   toujours présent).
 - **Prisma 7** + **MariaDB/MySQL** (adapter `@prisma/adapter-mariadb`) — pour la
   base UTILISATEURS seulement.
@@ -106,7 +106,7 @@ types/               # api.ts, waitTime.ts, show.ts, openingHour.ts, park.ts, gr
 
 ## i18n — important
 
-- 14 locales : `en, fr, de, ja, es, nl, it, ko, vi, sv, pl, zh, da, pt`.
+- 15 locales : `en, fr, de, ja, es, nl, it, ko, vi, sv, pl, zh, da, pt, ru`.
 - `defaultLocale = "fr"`, `localePrefix: "always"` → toutes les URLs sont
   `/{locale}/...`.
 - **Chargement** (`i18n/request.ts`) : merge peu profond `{ ...en, ...locale }`.
@@ -116,6 +116,22 @@ types/               # api.ts, waitTime.ts, show.ts, openingHour.ts, park.ts, gr
   l'anglais tant qu'elles ne sont pas traduites.
 - Navigation localisée : importer `Link`, `useRouter`, `usePathname`,
   `redirect` depuis `@/i18n/routing` (pas `next/link`) pour préserver la locale.
+
+### Ajouter une langue (relevé en ajoutant le russe, 2026-12-28)
+
+`messages/{code}.json` complet, puis : `i18n/routing.ts`, `lib/locales.ts`, le
+`matcher` de `middleware.ts` (en dur, Next l'exige), l'e-mail de connexion
+(`emails/magic-link.tsx`), et le nombre de langues cité dans
+`about.cards.preferences.body` de TOUTES les langues. Côté Dispatch :
+`apps/admin/lib/site-locale.ts`, sinon le trafic de la langue tombe en
+« inconnu ».
+
+⚠️ **Les notifications restent en français et en anglais seulement** (décidé le
+2026-12-28) : ne pas ajouter de langue à `lib/alert-messages.ts` ni à
+`lib/show-reminder-messages.ts`, les autres y reçoivent l'anglais.
+
+L'unité « min » passe par `units.minute` (`<MinuteUnit />`), jamais en dur : le
+russe écrit « мин ».
 
 ### Noms des POI dans la langue du visiteur (2026-11-11)
 
@@ -551,7 +567,7 @@ un choix à reproduire.
 Park. Affiché **« EXCLU »**, et traité **à part** des trois autres :
 
 - ⚠️ **Libellé NON traduit**, comme les trois autres — les badges sont
-  identiques dans les 14 langues. Une version traduite (namespace i18n
+  identiques dans les 15 langues. Une version traduite (namespace i18n
   `parkBadge` + infobulle) a été écrite puis **retirée** : en faire l'exception
   suffisait à casser la règle. Ne pas la réintroduire.
 - ⚠️ Le libellé ne peut pas non plus venir de la base comme les trois autres :
@@ -1443,7 +1459,7 @@ la nouvelle référence d'objet à chaque rafraîchissement ne le relance pas.
   ne sert que de repli d'affichage quand `countryLabel` manque.
 - **`ParkList.countryLabel` est le libellé traduit**, et c'est lui qu'affiche le
   regroupement « par pays » de `parks-list.tsx`. Avant, la liste sortait
-  « Germany » et « United States » dans les 14 langues.
+  « Germany » et « United States » dans les 15 langues.
 - ⚠️ **La traduction se fait HORS DU CACHE** (`localizeCountries`, appelée par
   `app/[locale]/page.tsx`). La liste des parcs est mémorisée 5 min **pour tout
   le monde** : y ranger un libellé traduit servirait la langue du premier

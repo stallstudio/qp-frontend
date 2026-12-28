@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "Theo cách của bạn",
-        "body": "Queue Park thích ứng với bạn: giao diện sáng, tối hoặc tự động (theo hệ thống), định dạng giờ 12 hoặc 24, đơn vị nhiệt độ °C hoặc °F, và giao diện có sẵn bằng 14 ngôn ngữ. Các lựa chọn của bạn sẽ được ghi nhớ cho những lần sau."
+        "body": "Queue Park thích ứng với bạn: giao diện sáng, tối hoặc tự động (theo hệ thống), định dạng giờ 12 hoặc 24, đơn vị nhiệt độ °C hoặc °F, và giao diện có sẵn bằng 15 ngôn ngữ. Các lựa chọn của bạn sẽ được ghi nhớ cho những lần sau."
       },
       "alerts": {
         "title": "Nhắc nhở thời gian chờ",
@@ -706,5 +706,9 @@
     "today": "Hôm nay",
     "separateTicket": "Vé riêng",
     "noAttractions": "Hiện chưa có trò chơi nào báo thời gian chờ"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }

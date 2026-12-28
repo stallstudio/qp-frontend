@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "A modo tuo",
-        "body": "Queue Park si adatta a te: tema chiaro, scuro o automatico (secondo il sistema), formato orario a 12 o 24 ore, unità di temperatura in °C o °F e interfaccia disponibile in 14 lingue. Le tue scelte vengono ricordate per le visite successive."
+        "body": "Queue Park si adatta a te: tema chiaro, scuro o automatico (secondo il sistema), formato orario a 12 o 24 ore, unità di temperatura in °C o °F e interfaccia disponibile in 15 lingue. Le tue scelte vengono ricordate per le visite successive."
       },
       "alerts": {
         "title": "Avvisi sui tempi di attesa",
@@ -706,5 +706,9 @@
     "today": "Oggi",
     "separateTicket": "Biglietto separato",
     "noAttractions": "Nessuna attrazione comunica un tempo di attesa al momento"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }

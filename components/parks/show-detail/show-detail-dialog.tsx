@@ -2,6 +2,7 @@
 
 import { DateTime } from "luxon";
 import { useTranslations } from "next-intl";
+import { MinuteUnit } from "@/components/ui/minute-unit";
 import { getLuxonFormat } from "@/lib/utils";
 import { useTimeFormat } from "@/hooks/useTimeFormat";
 import {
@@ -42,18 +43,21 @@ type ShowDetailDialogProps = {
 function DurationValue({ minutes }: { minutes: number }) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
+  const t = useTranslations("units");
   return (
     <span className="text-xl leading-7 font-bold tabular-nums">
       {h > 0 ? (
         <>
           {h}
-          <span className="mx-0.5 text-sm font-semibold">h</span>
+          <span className="mx-0.5 text-sm font-semibold">{t("hour")}</span>
           {m > 0 ? String(m).padStart(2, "0") : null}
         </>
       ) : (
         <>
           {m}
-          <span className="ml-0.5 text-sm font-semibold">min</span>
+          <span className="ml-0.5 text-sm font-semibold">
+            <MinuteUnit />
+          </span>
         </>
       )}
     </span>

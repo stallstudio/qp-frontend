@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "Your way",
-        "body": "Queue Park adapts to you: light, dark or automatic theme (following your system), 12-hour or 24-hour time format, °C or °F temperature unit, and an interface available in 14 languages. Your choices are remembered for your next visits."
+        "body": "Queue Park adapts to you: light, dark or automatic theme (following your system), 12-hour or 24-hour time format, °C or °F temperature unit, and an interface available in 15 languages. Your choices are remembered for your next visits."
       },
       "alerts": {
         "title": "Wait-time alerts",
@@ -706,5 +706,9 @@
     "today": "Today",
     "separateTicket": "Separate ticket",
     "noAttractions": "No attraction is reporting a wait time right now"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }

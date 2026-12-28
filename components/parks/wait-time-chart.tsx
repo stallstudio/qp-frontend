@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { MinuteUnit } from "@/components/ui/minute-unit";
 import { DateTime } from "luxon";
 import {
   CartesianGrid,
@@ -637,7 +638,7 @@ export default function WaitTimeChart({
                   waitCap,
                   rangeOf(r.value as number),
                 )}{" "}
-                min
+                <MinuteUnit />
               </span>
             </div>
           ))}

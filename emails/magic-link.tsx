@@ -177,6 +177,21 @@ const translations = {
     footer:
       "Ta wiadomość została wysłana w odpowiedzi na prośbę o zalogowanie w Queue Park.",
   },
+  ru: {
+    subject: "Ваша ссылка для входа в Queue Park",
+    preview: "Войдите в Queue Park в один клик",
+    greeting: "Здравствуйте!",
+    intro:
+      "Нажмите кнопку ниже, чтобы войти в свой аккаунт Queue Park. Ссылка одноразовая и скоро перестанет действовать.",
+    button: "Войти",
+    fallback:
+      "Если кнопка не работает, скопируйте эту ссылку и вставьте её в адресную строку браузера:",
+    ignore:
+      "Если вы не запрашивали вход, просто проигнорируйте это письмо — аккаунт не будет создан или изменён.",
+    teamSignature: "Команда Queue Park",
+    footer:
+      "Это письмо отправлено в ответ на запрос на вход в Queue Park.",
+  },
   zh: {
     subject: "你的 Queue Park 登录链接",
     preview: "一键登录 Queue Park",

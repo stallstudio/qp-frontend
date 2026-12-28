@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "À votre main",
-        "body": "Queue Park s'adapte à vous : thème clair, sombre ou automatique (selon votre système), format d'heure 12h ou 24h, unité de température °C ou °F, et une interface disponible en 14 langues. Vos choix sont mémorisés pour vos prochaines visites."
+        "body": "Queue Park s'adapte à vous : thème clair, sombre ou automatique (selon votre système), format d'heure 12h ou 24h, unité de température °C ou °F, et une interface disponible en 15 langues. Vos choix sont mémorisés pour vos prochaines visites."
       },
       "alerts": {
         "title": "Alertes de temps d'attente",
@@ -706,5 +706,9 @@
     "today": "Aujourd’hui",
     "separateTicket": "Billet séparé",
     "noAttractions": "Aucune attraction ne communique de temps d’attente pour le moment"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }

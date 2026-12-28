@@ -2,6 +2,7 @@
 
 import { Children } from "react";
 import { useTranslations } from "next-intl";
+import { MinuteUnit } from "@/components/ui/minute-unit";
 import { DateTime } from "luxon";
 import { useTimeFormat } from "@/hooks/useTimeFormat";
 import { cn, getLuxonFormat } from "@/lib/utils";
@@ -141,7 +142,7 @@ export default function LiveStats({
                   queue.waitRange ? "text-xs" : "text-sm",
                 )}
               >
-                min
+                <MinuteUnit />
               </span>
             </span>
           ) : (

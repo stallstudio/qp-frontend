@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "Op jouw manier",
-        "body": "Queue Park past zich aan jou aan: licht, donker of automatisch thema (volgens je systeem), 12- of 24-uursnotatie, temperatuur in °C of °F, en een interface in 14 talen. Je keuzes worden onthouden voor je volgende bezoeken."
+        "body": "Queue Park past zich aan jou aan: licht, donker of automatisch thema (volgens je systeem), 12- of 24-uursnotatie, temperatuur in °C of °F, en een interface in 15 talen. Je keuzes worden onthouden voor je volgende bezoeken."
       },
       "alerts": {
         "title": "Wachttijdmeldingen",
@@ -706,5 +706,9 @@
     "today": "Vandaag",
     "separateTicket": "Apart ticket",
     "noAttractions": "Geen enkele attractie geeft op dit moment een wachttijd door"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }

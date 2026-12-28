@@ -34,6 +34,7 @@ export default async function Image({
 }) {
   const { parkIdentifier, locale } = await params;
   const t = await getTranslations({ locale, namespace: "og" });
+  const tUnits = await getTranslations({ locale, namespace: "units" });
 
   let parkName = "Queue Park";
   let openCount = 0;
@@ -131,7 +132,7 @@ export default async function Image({
                   color: waitColor(averageWait),
                 }}
               >
-                {averageWait} min
+                {averageWait} {tUnits("minute")}
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
@@ -163,7 +164,8 @@ export default async function Image({
                 >
                   {/* Même plafond par défaut que les pastilles des listes
                       (`getWaitTimeBadge`) : le provider n'est pas connu ici. */}
-                  {busiest.name} · {formatWaitMinutes(busiest.wait, MACK_WAIT_CAP, busiest.range)} min
+                  {busiest.name} · {formatWaitMinutes(busiest.wait, MACK_WAIT_CAP, busiest.range)}{" "}
+                  {tUnits("minute")}
                 </div>
               </div>
             )}

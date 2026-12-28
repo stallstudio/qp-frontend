@@ -41,6 +41,7 @@ export default async function Image({
 }) {
   const { parkIdentifier, rideSlug, locale } = await params;
   const t = await getTranslations({ locale, namespace: "og" });
+  const tUnits = await getTranslations({ locale, namespace: "units" });
 
   let rideName = "Queue Park";
   let parkName = "";
@@ -124,7 +125,8 @@ export default async function Image({
             >
               {/* Même plafond par défaut que les pastilles des listes
                   (`getWaitTimeBadge`) : le provider n'est pas connu ici. */}
-              {formatWaitMinutes(wait, MACK_WAIT_CAP, waitRange)} min
+              {formatWaitMinutes(wait, MACK_WAIT_CAP, waitRange)}{" "}
+              {tUnits("minute")}
             </div>
           </div>
         ) : (

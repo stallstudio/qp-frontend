@@ -290,7 +290,7 @@
       },
       "preferences": {
         "title": "På din måde",
-        "body": "Queue Park tilpasser sig dig: lyst, mørkt eller automatisk tema (efter dit system), 12- eller 24-timers format, temperatur i °C eller °F, og en grænseflade på 14 sprog. Dine valg huskes til dine næste besøg."
+        "body": "Queue Park tilpasser sig dig: lyst, mørkt eller automatisk tema (efter dit system), 12- eller 24-timers format, temperatur i °C eller °F, og en grænseflade på 15 sprog. Dine valg huskes til dine næste besøg."
       },
       "alerts": {
         "title": "Ventetidsnotifikationer",
@@ -706,5 +706,9 @@
     "today": "I dag",
     "separateTicket": "Separat billet",
     "noAttractions": "Ingen forlystelser melder ventetid lige nu"
+  },
+  "units": {
+    "minute": "min",
+    "hour": "h"
   }
 }
