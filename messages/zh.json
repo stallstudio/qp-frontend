@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "下一班列车",
+    "nextDocked": "下一班列车",
     "title": "EP-Express 实时",
     "atPlatform": "停靠中",
     "following": "后续列车：",

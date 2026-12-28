@@ -567,9 +567,10 @@
   },
   "expressTrain": {
     "next": "Næste tog om",
+    "nextDocked": "Næste tog",
     "title": "EP-Express live",
-    "atPlatform": "Ved perronen",
-    "following": "Næste tog:",
+    "atPlatform": "Ved perron",
+    "following": "Følgende tog:",
     "idle": "Ingen tog kører",
     "unavailable": "Togenes position er ikke tilgængelig",
     "mapLabel": "Kort over EP-Express: togenes position og næste ankomst på hver station",

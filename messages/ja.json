@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "次の列車まで",
+    "nextDocked": "次の列車",
     "title": "EP-Express ライブ",
     "atPlatform": "停車中",
     "following": "その次の列車:",

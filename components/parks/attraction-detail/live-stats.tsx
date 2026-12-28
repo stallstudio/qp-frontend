@@ -96,7 +96,7 @@ export default function LiveStats({
   waitCap: WaitCap | null;
   // Une gare de l'EP-Express : le prochain train, à la place de l'attente.
   // `null` = aucun annoncé, non fourni = ce n'est pas une gare.
-  nextTrain?: NextTrain | null;
+  nextTrain?: NextTrain | "docked" | null;
   children?: React.ReactNode;
 }) {
   const t = useTranslations("attractionDetail");
@@ -128,13 +128,18 @@ export default function LiveStats({
         <Stat
           label={
             nextTrain !== undefined
-              ? tTrain("next")
+              ? tTrain(nextTrain === "docked" ? "nextDocked" : "next")
               : queue.timeSlot
                 ? t("liveSlot")
                 : t("liveWait")
           }
         >
-          {nextTrain != null ? (
+          {nextTrain === "docked" ? (
+            // Le vert d'une attente courte : on peut monter.
+            <span className="text-lg leading-7 font-bold whitespace-nowrap text-green-600 dark:text-green-400">
+              {tTrain("atPlatform")}
+            </span>
+          ) : nextTrain != null ? (
             // Sans couleur d'attente : quatre minutes avant un train ne sont
             // ni bonnes ni mauvaises.
             <span className="text-[26px] leading-7 font-bold tabular-nums whitespace-nowrap">

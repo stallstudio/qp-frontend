@@ -567,8 +567,9 @@
   },
   "expressTrain": {
     "next": "Nästa tåg om",
+    "nextDocked": "Nästa tåg",
     "title": "EP-Express live",
-    "atPlatform": "Vid perrongen",
+    "atPlatform": "Vid perrong",
     "following": "Följande tåg:",
     "idle": "Inga tåg i trafik",
     "unavailable": "Tågens position är inte tillgänglig",

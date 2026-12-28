@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "다음 열차까지",
+    "nextDocked": "다음 열차",
     "title": "EP-Express 실시간",
     "atPlatform": "정차 중",
     "following": "이후 열차:",

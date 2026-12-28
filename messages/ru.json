@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "Следующий поезд через",
+    "nextDocked": "Следующий поезд",
     "title": "EP-Express онлайн",
     "atPlatform": "На станции",
     "following": "Следующие поезда:",

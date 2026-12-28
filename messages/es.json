@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "Próximo tren en",
+    "nextDocked": "Próximo tren",
     "title": "EP-Express en directo",
     "atPlatform": "En el andén",
     "following": "Trenes siguientes:",

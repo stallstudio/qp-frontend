@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "Próximo comboio em",
+    "nextDocked": "Próximo comboio",
     "title": "EP-Express em direto",
     "atPlatform": "Na estação",
     "following": "Comboios seguintes:",

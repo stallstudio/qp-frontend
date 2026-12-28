@@ -110,9 +110,12 @@ export default function AttractionDetailDialog({
   const trainLive = useExpressTrain(parkIdentifier, station !== undefined);
   // Les trains à quai, remontés par le schéma : c'est lui qui les fait avancer.
   const [docked, setDocked] = useState<DockedTrains>({});
+  // Un train à quai dans la gare ouverte passe avant le suivant.
   const nextTrain =
     station && trainLive
-      ? nextTrains(trainLive, station, docked)[0]
+      ? docked[station] !== undefined
+        ? "docked"
+        : nextTrains(trainLive, station, docked)[0]
       : undefined;
   // Les heures du jour, quand la page de parc les a (voir `PoiHoursProvider`).
   const hours = usePoiHoursOf(target?.rideId);

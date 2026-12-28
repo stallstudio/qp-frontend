@@ -567,8 +567,9 @@
   },
   "expressTrain": {
     "next": "Volgende trein over",
+    "nextDocked": "Volgende trein",
     "title": "EP-Express live",
-    "atPlatform": "Op het station",
+    "atPlatform": "Aan perron",
     "following": "Volgende treinen:",
     "idle": "Er rijden geen treinen",
     "unavailable": "Positie van de treinen niet beschikbaar",

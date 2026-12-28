@@ -62,7 +62,7 @@ const STATION_STOPS: Record<TrainStation, readonly [number, number]> = {
 };
 
 /** Le repère du dessin, étiré à la largeur de la fiche. */
-export const STAGE = { width: 320, height: 198 } as const;
+export const STAGE = { width: 320, height: 205 } as const;
 
 export type Point = { x: number; y: number };
 

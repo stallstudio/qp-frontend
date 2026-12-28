@@ -567,6 +567,7 @@
   },
   "expressTrain": {
     "next": "Tàu tiếp theo sau",
+    "nextDocked": "Tàu tiếp theo",
     "title": "EP-Express trực tiếp",
     "atPlatform": "Tại ga",
     "following": "Các chuyến tiếp theo:",

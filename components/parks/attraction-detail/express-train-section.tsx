@@ -46,12 +46,13 @@ const TRAIN_TONE: Record<
 const STATIONS = Object.keys(STATION_DISTANCES) as TrainStation[];
 
 // Le coin de chaque étiquette, dans le repère du dessin, du côté laissé libre
-// par la voie et par les wagons, plus larges qu'elle.
+// par la voie et par les wagons, plus larges qu'elle. L'Espagne et la Grèce sont
+// écartées en hauteur : en allemand, sur 320 px, leurs textes se touchaient.
 const LABELS: Record<TrainStation, { x: number; y: number; className: string }> =
   {
     alexanderplatz: { x: 0, y: 121, className: "items-start" },
-    greece: { x: 146, y: 156, className: "items-start" },
-    spain: { x: 266, y: 126, className: "-translate-x-1/2 items-center" },
+    greece: { x: 146, y: 165, className: "items-start" },
+    spain: { x: 266, y: 118, className: "-translate-x-1/2 items-center" },
     hotels: {
       x: 320,
       y: 45,
@@ -210,7 +211,7 @@ const positionOf = ({ from, to, start }: Glide, at: number) =>
  * Les trains de l'EP-Express en direct, à la place du graphique dans la fiche
  * d'une gare d'Europa-Park : la boucle, les quatre gares avec leur prochain
  * passage, et les trains qui avancent. Le tronçon qu'il reste au prochain train
- * jusqu'à la gare ouverte est à sa couleur.
+ * jusqu'à la gare ouverte est à sa couleur, sauf quand un train y est à quai.
  *
  * ⚠️ **Les trains sont déplacés à la main** (`requestAnimationFrame` et
  * attributs SVG), pas par un état React : soixante rendus par seconde de toute
@@ -244,7 +245,12 @@ export default function ExpressTrainSection({
 
   const upcoming = (at: TrainStation) =>
     live ? nextTrains(live, at, docked) : [];
-  const [next, ...following] = upcoming(station);
+  // Un train est à quai dans la gare ouverte : le bandeau le dit, il n'y a aucun
+  // trajet à tracer, et les autres sont tous des trains suivants.
+  const dockedHere = docked[station];
+  const others = upcoming(station).filter((train) => train.trainId !== dockedHere);
+  const next = dockedHere === undefined ? others[0] : undefined;
+  const following = dockedHere === undefined ? others.slice(1) : others;
   const nextColor = next && colorOf(next.trainId);
 
   const glides = useRef(new Map<number, Glide>());
@@ -523,7 +529,9 @@ export default function ExpressTrainSection({
                     />
                   )}
                   {atPlatform !== undefined ? (
-                    <span>{t("atPlatform")}</span>
+                    <span className="text-[13px] leading-[1.45]">
+                      {t("atPlatform")}
+                    </span>
                   ) : first ? (
                     <span>
                       {formatTrainMinutes(first)}{" "}
