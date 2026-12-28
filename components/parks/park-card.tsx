@@ -1,7 +1,8 @@
 "use client";
 
 import { Link } from "@/i18n/routing";
-import { getCountryFlagClass, getParkLink, getParkStatus } from "@/lib/utils";
+import { getParkLink } from "@/lib/park-link";
+import { getCountryFlagClass, getParkStatus } from "@/lib/utils";
 import TitleWithStatus from "./title-with-status";
 import { ParkList } from "@/types/api";
 import { useSearchParams } from "next/navigation";

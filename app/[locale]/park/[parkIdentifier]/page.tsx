@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { after } from "next/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import ParkPageClient from "@/components/parks/park-page-client";
 import ParkJsonLd from "@/components/parks/park-json-ld";
@@ -12,6 +12,11 @@ import {
   resolveParkForViewer,
 } from "@/lib/dispatch";
 import { getClientIp } from "@/lib/ip-rules";
+import {
+  getParkLink,
+  withSearchParams,
+  type PageSearchParams,
+} from "@/lib/park-link";
 
 // Les temps d'attente sont par nature vivants : la page est rendue à chaque
 // requête (le client prend ensuite le relais, à la cadence que la réponse
@@ -41,12 +46,12 @@ export async function generateMetadata({
     // pas se solder par une page non finie dans l'index.
     ...(park.display ? {} : { robots: { index: false, follow: false } }),
     alternates: {
-      canonical: `/${locale}/park/${parkIdentifier}`,
+      canonical: `/${locale}${getParkLink(park)}`,
     },
     openGraph: {
       title: `${park.name} | Queue Park`,
       description: t("ogDescription"),
-      url: `/${locale}/park/${parkIdentifier}`,
+      url: `/${locale}${getParkLink(park)}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -58,8 +63,10 @@ export async function generateMetadata({
 
 export default async function ParkPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ parkIdentifier: string; locale: string }>;
+  searchParams: Promise<PageSearchParams>;
 }) {
   const { parkIdentifier, locale } = await params;
   const tPark = await getTranslations({ locale, namespace: "parkPage" });
@@ -78,6 +85,21 @@ export default async function ParkPage({
     notFound();
   }
 
+  // Le parc a changé de nom, ou le lien porte son identifiant (notifications) :
+  // une seule adresse est servie, les autres y mènent définitivement.
+  if (park && park.slug !== parkIdentifier) {
+    permanentRedirect(
+      withSearchParams(`/${locale}${getParkLink(park)}`, await searchParams),
+    );
+  }
+
+  // ⚠️ L'IDENTIFIANT, pas le segment d'URL (qui est le slug) : le classement
+  // des parcs populaires, les favoris et les alertes ne connaissent que lui.
+  const identifier =
+    live.status === "ok"
+      ? live.data.identifier
+      : (park?.identifier ?? parkIdentifier);
+
   // Le classement des « parcs populaires » compte les consultations. Le premier
   // affichage ne passant plus par la route API, c'est ici qu'il faut le compter,
   // sans quoi seuls les rafraîchissements seraient comptabilisés.
@@ -88,8 +110,8 @@ export default async function ParkPage({
   const headerList = await headers();
   after(() => {
     logParkRequest({
-      endpoint: `/park/${parkIdentifier}`,
-      parkId: parkIdentifier,
+      endpoint: `/park/${identifier}`,
+      parkId: identifier,
       // ⚠️ `getClientIp` et non les en-têtes lus à la main : depuis la bascule
       // Cloudflare du 2026-08-26, `x-forwarded-for` porte le datacenter et non
       // le visiteur. C'est cette page qui journalise le PREMIER affichage d'un
@@ -108,6 +130,7 @@ export default async function ParkPage({
       {live.status === "ok" && park && (
         <ParkJsonLd
           park={live.data}
+          slug={park.slug}
           city={park.city}
           country={park.country}
           latitude={park.latitude}
@@ -119,7 +142,7 @@ export default async function ParkPage({
       {/* `initialData` null = API injoignable : le client réessaie et affiche
           son squelette, comme avant le passage en rendu serveur. */}
       <ParkPageClient
-        parkIdentifier={parkIdentifier}
+        parkIdentifier={identifier}
         initialData={live.status === "ok" ? live.data : null}
       />
       {park?.display === false && <HiddenParkNotice />}

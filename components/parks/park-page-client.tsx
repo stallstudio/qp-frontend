@@ -119,7 +119,7 @@ export default function ParkPageClient({
           onRefresh={() => fetchParkData(false)}
         />
         <div className="flex justify-center mt-4">
-          <ReportProblemDialog parkIdentifier={parkIdentifier} />
+          <ReportProblemDialog parkIdentifier={parkData.identifier} />
         </div>
       </main>
 

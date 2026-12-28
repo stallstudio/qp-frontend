@@ -8,7 +8,8 @@ import SearchResult from "./search-result";
 import { useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { getParkLink, getParkStatus } from "@/lib/utils";
+import { getParkLink } from "@/lib/park-link";
+import { getParkStatus } from "@/lib/utils";
 
 interface SearchBarProps {
   parks: ParkList[];

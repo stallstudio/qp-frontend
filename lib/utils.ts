@@ -3,7 +3,6 @@ import { twMerge } from "tailwind-merge";
 import { DateTime } from "luxon";
 import { OpeningHour } from "@/types/openingHour";
 import { ParkStatus } from "@/types/park";
-import { ParkList } from "@/types/api";
 import { COUNTRY_FLAG_SLUGS } from "@/lib/country-flags.generated";
 
 export function cn(...inputs: ClassValue[]) {
@@ -55,10 +54,6 @@ export function getParkStatus(openingHours: OpeningHour[]): ParkStatus {
 
   return "closed";
 }
-
-export const getParkLink = (park: ParkList) => {
-  return `/park/${park.identifier}`;
-};
 
 /**
  * Classe de drapeau twemoji (`twa-flag-…`) depuis le **code ISO** du pays.

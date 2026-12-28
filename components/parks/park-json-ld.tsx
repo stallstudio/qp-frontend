@@ -1,4 +1,5 @@
 import { DateTime } from "luxon";
+import { getParkLink } from "@/lib/park-link";
 import { getSiteUrl } from "@/lib/site-url";
 import type { ParkLiveData } from "@/types/api";
 
@@ -16,6 +17,7 @@ const EXCLUDED_HOUR_TYPES = new Set(["private_event", "sold_out", "event"]);
 
 type ParkJsonLdProps = {
   park: ParkLiveData;
+  slug: string;
   city: string | null;
   country: string | null;
   latitude: number | null;
@@ -37,6 +39,7 @@ type ParkJsonLdProps = {
  */
 export default function ParkJsonLd({
   park,
+  slug,
   city,
   country,
   latitude,
@@ -45,7 +48,7 @@ export default function ParkJsonLd({
   homeLabel,
 }: ParkJsonLdProps) {
   const baseUrl = getSiteUrl();
-  const url = `${baseUrl}/${locale}/park/${park.identifier}`;
+  const url = `${baseUrl}/${locale}${getParkLink({ slug })}`;
 
   // Horaires du jour, convertis dans le fuseau du parc et au format attendu par
   // schema.org (`opens`/`closes` en HH:mm local + jour de la semaine).

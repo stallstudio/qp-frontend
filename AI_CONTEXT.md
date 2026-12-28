@@ -461,6 +461,25 @@ que sur `dev.queue-park.com` toutes les URL canoniques désignaient la productio
 interdit tout** (un environnement de test indexable concurrence la production sur
 ses propres pages).
 
+### Adresse d'un parc : `slug`, pas `identifier` (2026-12-28)
+
+`/park/<slug>` suit le nom du parc et se change dans l'admin Dispatch ;
+`identifier` est la clé définitive (favoris, alertes, rappels, journal). Pour
+presque tous les parcs les deux sont égaux — d'où le piège : les confondre ne se
+voit que sur un parc renommé (Texas Tides = `schlitterbahn-galveston`).
+
+- **Fabriquer un lien** : `getParkLink(park)` (`lib/park-link.ts`), jamais
+  `park.identifier`. Exception : les notifications (`app/api/cron/alerts`), qui
+  n'ont que l'identifiant — il mène au parc, par une redirection.
+- **Une seule adresse est servie** : les deux pages comparent le segment d'URL à
+  `park.slug` et font un `permanentRedirect` (308) sinon — identifiant, ancien
+  slug, casse différente. ⚠️ Les paramètres suivent (`withSearchParams`) :
+  `?queue=` et `?tab=` viennent des notifications.
+- **Après la page, tout est identifiant** : le segment d'URL `parkIdentifier` ne
+  doit pas descendre dans les composants. C'est `live.data.identifier` qui part
+  au client et au journal.
+- ⚠️ `slug` vient de l'API Dispatch : la déployer AVANT le site.
+
 ### Liens profonds attraction (`app/[locale]/park/[id]/ride/[rideSlug]/`)
 
 ⚠️ **Ce n'est PAS une page attraction.** Cette route rend la page du parc à

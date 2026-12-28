@@ -1,6 +1,7 @@
 "use client";
 
-import { getParkLink, getParkStatus } from "@/lib/utils";
+import { getParkLink } from "@/lib/park-link";
+import { getParkStatus } from "@/lib/utils";
 import { ParkList, CoverImage } from "@/types/api";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";

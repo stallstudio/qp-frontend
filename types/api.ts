@@ -103,7 +103,10 @@ export type ParkLiveData = {
  */
 export type ParkIdentity = {
   id: number;
+  /** Clé interne, définitive : favoris, alertes et rappels la citent. */
   identifier: string;
+  /** Adresse publique ACTUELLE (`/park/<slug>`), qui suit le nom du parc. */
+  slug: string;
   name: string;
   timezone: string;
   city: string | null;
@@ -135,6 +138,8 @@ export type ParkListData = {
 
 export interface ParkList {
   identifier: string;
+  /** Adresse publique actuelle, voir `lib/park-link.ts`. */
+  slug: string;
   name: string;
   timezone: string;
   cover: CoverImage[];

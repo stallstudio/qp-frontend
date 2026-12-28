@@ -12,6 +12,11 @@ import {
   resolveRideForViewer,
 } from "@/lib/dispatch";
 import { getClientIp } from "@/lib/ip-rules";
+import {
+  getParkLink,
+  withSearchParams,
+  type PageSearchParams,
+} from "@/lib/park-link";
 import { rideSlug } from "@/lib/slug";
 import type { ParkIdentity, RideIdentity } from "@/types/api";
 
@@ -35,6 +40,7 @@ type PageParams = {
     rideSlug: string;
     locale: string;
   }>;
+  searchParams: Promise<PageSearchParams>;
 };
 
 type Resolved =
@@ -84,12 +90,12 @@ export async function generateMetadata({
     ...(park.display ? {} : { robots: { index: false, follow: false } }),
     alternates: {
       // La page du parc, PAS cette URL : le contenu servi est le sien.
-      canonical: `/${locale}/park/${parkIdentifier}`,
+      canonical: `/${locale}${getParkLink(park)}`,
     },
     openGraph: {
       title: `${ride.name} | ${park.name}`,
       description: t("rideDescription", { ride: ride.name, park: park.name }),
-      url: `/${locale}/park/${parkIdentifier}/ride/${rideSlug(
+      url: `/${locale}${getParkLink(park)}/ride/${rideSlug(
         ride.id,
         ride.name,
       )}`,
@@ -102,7 +108,10 @@ export async function generateMetadata({
   };
 }
 
-export default async function RideDeepLinkPage({ params }: PageParams) {
+export default async function RideDeepLinkPage({
+  params,
+  searchParams,
+}: PageParams) {
   const { parkIdentifier, rideSlug: slug, locale } = await params;
   const tPark = await getTranslations({ locale, namespace: "parkPage" });
 
@@ -120,19 +129,25 @@ export default async function RideDeepLinkPage({ params }: PageParams) {
   const { park, ride } = resolved;
 
   // Le nom d'une attraction change (rebranding, sponsor, correction du
-  // fournisseur). L'id reste la clé : toute ancienne forme d'URL continue de
+  // fournisseur), celui d'un parc aussi. L'id de l'une et l'identifiant de
+  // l'autre restent les clés : toute ancienne forme d'URL continue de
   // fonctionner et redirige vers la forme courante — un lien partagé il y a six
   // mois ou une notification ancienne ne tombent jamais dans le vide.
   const canonicalSlug = rideSlug(ride.id, ride.name);
-  if (slug !== canonicalSlug) {
-    permanentRedirect(`/${locale}/park/${parkIdentifier}/ride/${canonicalSlug}`);
+  if (slug !== canonicalSlug || parkIdentifier !== park.slug) {
+    permanentRedirect(
+      withSearchParams(
+        `/${locale}${getParkLink(park)}/ride/${canonicalSlug}`,
+        await searchParams,
+      ),
+    );
   }
 
   const headerList = await headers();
   after(() => {
     logParkRequest({
-      endpoint: `/park/${parkIdentifier}/ride/${ride.id}`,
-      parkId: parkIdentifier,
+      endpoint: `/park/${park.identifier}/ride/${ride.id}`,
+      parkId: park.identifier,
       // ⚠️ `getClientIp` et non les en-têtes lus à la main : depuis la bascule
       // Cloudflare du 2026-08-26, `x-forwarded-for` porte le datacenter et non
       // le visiteur. C'est cette page qui journalise le PREMIER affichage d'un
@@ -151,6 +166,7 @@ export default async function RideDeepLinkPage({ params }: PageParams) {
       {live.status === "ok" && (
         <ParkJsonLd
           park={live.data}
+          slug={park.slug}
           city={park.city}
           country={park.country}
           latitude={park.latitude}
@@ -160,7 +176,7 @@ export default async function RideDeepLinkPage({ params }: PageParams) {
         />
       )}
       <ParkPageClient
-        parkIdentifier={parkIdentifier}
+        parkIdentifier={park.identifier}
         initialData={live.status === "ok" ? live.data : null}
         initialRideId={ride.id}
       />

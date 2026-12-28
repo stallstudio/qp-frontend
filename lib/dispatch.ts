@@ -149,14 +149,18 @@ async function lookup<T>(response: Promise<Response>): Promise<T | null | undefi
   }
 }
 
+// `address` : un parc se demande par son identifiant, son slug actuel ou un slug
+// qu'il a porté — l'API les résout tous les trois (`getParkIdentity`). Le reste
+// de l'application n'emploie que `park.identifier`.
+
 /** Le parc publié, sans repli admin (vignettes de partage). */
-export const getParkIdentity = cache((identifier: string) =>
-  lookup<ParkIdentity>(dispatchFetch(`/v1/parks/${segment(identifier)}`)),
+export const getParkIdentity = cache((address: string) =>
+  lookup<ParkIdentity>(dispatchFetch(`/v1/parks/${segment(address)}`)),
 );
 
 /** Le parc tel que le voit le visiteur : masqué compris pour un admin. */
-export const resolveParkForViewer = cache((identifier: string) =>
-  lookup<ParkIdentity>(dispatchFetchForViewer(`/v1/parks/${segment(identifier)}`)),
+export const resolveParkForViewer = cache((address: string) =>
+  lookup<ParkIdentity>(dispatchFetchForViewer(`/v1/parks/${segment(address)}`)),
 );
 
 /**
@@ -224,10 +228,10 @@ export const buildParkLiveDataForViewer = cache(
 
 /** Les parcs affichables, pour le sitemap. Lève si l'API ne répond pas. */
 export async function getSitemapParks(): Promise<
-  { identifier: string; updatedAt: string }[]
+  { slug: string; updatedAt: string }[]
 > {
   return (
-    await dataOf<{ parks: { identifier: string; updatedAt: string }[] }>(
+    await dataOf<{ parks: { slug: string; updatedAt: string }[] }>(
       await dispatchFetch("/v1/sitemap"),
     )
   ).parks;

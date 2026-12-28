@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getSitemapParks } from "@/lib/dispatch";
+import { getParkLink } from "@/lib/park-link";
 import { getSiteUrl } from "@/lib/site-url";
 
 // La liste des parcs bouge quelques fois par mois, pas à chaque requête : sans
@@ -36,18 +37,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const park of parks) {
       routes.push({
-        url: `${baseUrl}/${locale}/park/${park.identifier}`,
+        url: `${baseUrl}/${locale}${getParkLink(park)}`,
         lastModified: park.updatedAt,
         changeFrequency: "hourly",
         priority: 0.8,
         alternates: {
           languages: {
-            "x-default": `${baseUrl}/en/park/${park.identifier}`,
+            "x-default": `${baseUrl}/en${getParkLink(park)}`,
             ...Object.fromEntries(
-              locales.map((l) => [
-                l,
-                `${baseUrl}/${l}/park/${park.identifier}`,
-              ]),
+              locales.map((l) => [l, `${baseUrl}/${l}${getParkLink(park)}`]),
             ),
           },
         },
