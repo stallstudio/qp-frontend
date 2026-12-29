@@ -114,6 +114,11 @@
     "noSchedule": "The park doesn't publish times for this attraction.",
     "unscheduledTitle": "Times not published"
   },
+  "fastLane": {
+    "single": "Skip the line · one ride",
+    "dayPasses": "Day passes",
+    "from": "from {price}"
+  },
   "poiFacts": {
     "fearLevel": "Scare level",
     "fearLevelValue": "{level} out of 5",

@@ -1,5 +1,5 @@
 import type { PoiKind } from "@/lib/poi-kinds";
-import type { PoiPrice } from "@/lib/poi-facts";
+import type { FastLanePrice, PoiPrice } from "@/lib/poi-facts";
 import type { TrainStation } from "@/types/expressTrain";
 
 export type WaitTimeStatus = "open" | "closed" | "down" | "maintenance";
@@ -113,6 +113,8 @@ export type WaitTime = {
    */
   fearLevel: number | null;
   price: PoiPrice | null;
+  /** Prix du coupe-file, à l'unité. Absent quand aucune boutique n'en publie. */
+  fastLane?: FastLanePrice;
   /**
    * Gare de l'EP-Express d'Europa-Park : sa fiche montre les trains en direct à
    * la place du graphique et de l'alerte. Absent de tout autre POI.

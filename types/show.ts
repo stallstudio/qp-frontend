@@ -1,4 +1,4 @@
-import type { PoiPrice } from "@/lib/poi-facts";
+import type { FastLanePrice, PoiPrice } from "@/lib/poi-facts";
 
 export interface ShowSchedule {
   startTime: string;
@@ -83,4 +83,6 @@ export interface ShowTime {
    */
   fearLevel: number | null;
   price: PoiPrice | null;
+  /** Prix du coupe-file, à l'unité. Absent quand aucune boutique n'en publie. */
+  fastLane?: FastLanePrice;
 }

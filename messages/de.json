@@ -114,6 +114,11 @@
     "noSchedule": "Der Park veröffentlicht keine Zeiten für diese Attraktion.",
     "unscheduledTitle": "Zeiten nicht veröffentlicht"
   },
+  "fastLane": {
+    "single": "Ohne Anstehen · eine Fahrt",
+    "dayPasses": "Tagespässe",
+    "from": "ab {price}"
+  },
   "poiFacts": {
     "fearLevel": "Gruselfaktor",
     "fearLevelValue": "{level} von 5",

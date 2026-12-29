@@ -16,7 +16,11 @@ import { useExpressTrain } from "@/hooks/useExpressTrain";
 import { useRideHistory } from "@/hooks/useRideHistory";
 import { nextTrains, type DockedTrains } from "@/lib/express-train";
 import { getPrimaryQueue } from "@/lib/poi-list";
-import { CHARTED_QUEUE_TYPES, STANDBY_QUEUE } from "@/lib/queue-types";
+import {
+  CHARTED_QUEUE_TYPES,
+  STANDBY_QUEUE,
+  isFastLaneQueue,
+} from "@/lib/queue-types";
 import { MACK_WAIT_CAP } from "@/lib/wait-time-cap";
 import ImageSection from "./image-section";
 import LiveStats, { liveStatCount } from "./live-stats";
@@ -27,9 +31,11 @@ import PoiFacts, {
 } from "./poi-facts";
 import AlertSection from "./alert-section";
 import ChartSection from "./chart-section";
+import FastLaneCard from "./fast-lane-card";
 import ExpressTrainSection from "./express-train-section";
 import { usePoiHoursOf } from "@/components/parks/poi-hours-context";
 import { useCommunicatesTimes } from "@/components/parks/timed-kinds-context";
+import { useFastLane } from "@/components/parks/fast-lane-context";
 
 type AttractionDetailDialogProps = {
   target: WaitTime | null;
@@ -122,9 +128,15 @@ export default function AttractionDetailDialog({
   // Peur et prix d'une maison hantée : dans le bandeau s'ils y tiennent, dans
   // le corps sinon (voir `factsFitInStrip`).
   const facts = usePoiFacts(target?.fearLevel ?? null, target?.price ?? null);
+  const { queueTypeLabels } = useFastLane();
+  const onFastLane = isFastLaneQueue(queueType, queueTypeLabels);
   // Sans temps publiés, pas de case « Attente » : elle ne dirait que « — »,
-  // juste au-dessus de la ligne qui explique pourquoi.
-  const stripCells = liveStatCount({ queue, hours, showWait: timed });
+  // juste au-dessus de la ligne qui explique pourquoi. De même pour un
+  // coupe-file dont on ne connaît que la vente (Tokyo).
+  const showWait =
+    timed &&
+    !(onFastLane && queue && !queue.timeSlot && !(queue.waitTime >= 0));
+  const stripCells = liveStatCount({ queue, hours, showWait });
   const factsInStrip = factsFitInStrip(facts, stripCells);
   const hasStrip = stripCells > 0 || factsInStrip;
   // Le seuil d'alerte que le graphique matérialise, remonté par `AlertSection`.
@@ -182,7 +194,14 @@ export default function AttractionDetailDialog({
   // de file suppose une file : `tracked` le couvre.
   const factsInBody =
     !factsInStrip && (facts.fearLevel !== null || facts.price !== null);
-  const hasBody = tracked || factsInBody;
+  // Le prix du coupe-file : dans le popup de SA file quand la source en publie
+  // une, dans celui de l'attraction seulement à défaut.
+  const hasFastLaneQueue = !!target?.queues.some((q) =>
+    isFastLaneQueue(q.type, queueTypeLabels),
+  );
+  const fastLane =
+    onFastLane || (isStandby && !hasFastLaneQueue) ? target?.fastLane : undefined;
+  const hasBody = tracked || factsInBody || fastLane !== undefined;
 
   return (
     <Dialog open={target !== null} onOpenChange={onOpenChange}>
@@ -237,7 +256,7 @@ export default function AttractionDetailDialog({
                     // Le plafond de la source vient avec l'historique ; avant,
                     // on garde le défaut des listes (`getWaitTimeBadge`).
                     waitCap={history ? history.meta.waitCap : MACK_WAIT_CAP}
-                    showWait={timed}
+                    showWait={showWait}
                     nextTrain={station && (nextTrain ?? null)}
                   >
                     {factsInStrip && poiFactStats(facts)}
@@ -264,7 +283,11 @@ export default function AttractionDetailDialog({
                   elle tombait sous la ligne de flottaison sur un iPhone, et
                   rien ne disait qu'elle existait. C'est la seule action du
                   popup, le reste se lit. */}
-                {tracked && !(station && currentStatus === "open") && (
+                {tracked &&
+                  !(station && currentStatus === "open") &&
+                  // Un coupe-file en vente, sans attente : rien à guetter, et son
+                  // prix en dit plus que « rien à surveiller ».
+                  !(fastLane && queueSilent) && (
                   <AlertSection
                     rideId={target.rideId}
                     rideName={target.rideName}
@@ -284,6 +307,10 @@ export default function AttractionDetailDialog({
                     reopenAllowed={reopenAllowed}
                     onThresholdPreview={setAlertThreshold}
                   />
+                )}
+
+                {fastLane && (
+                  <FastLaneCard fastLane={fastLane} />
                 )}
 
                 {station && (

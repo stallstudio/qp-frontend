@@ -1,5 +1,5 @@
 import type { PoiKind } from "@/lib/poi-kinds";
-import type { PoiPrice } from "@/lib/poi-facts";
+import type { FastLanePrice, PoiPrice } from "@/lib/poi-facts";
 import type { PoiMenuLink } from "@/types/waitTime";
 
 /** Un créneau d'ouverture, bornes en ISO 8601 (UTC). */
@@ -39,6 +39,8 @@ export type PoiHours = {
    */
   fearLevel: number | null;
   price: PoiPrice | null;
+  /** Prix du coupe-file, à l'unité. Absent quand aucune boutique n'en publie. */
+  fastLane?: FastLanePrice;
   /** Triés par ouverture. */
   slots: PoiHoursSlot[];
 };

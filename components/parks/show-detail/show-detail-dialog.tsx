@@ -25,6 +25,7 @@ import {
 } from "@/components/parks/attraction-detail/live-stats";
 import { getShowAccessInfo } from "@/components/parks/show-time-table/utils";
 import ShowSchedulePanel, { useShowSlots } from "./show-schedule-panel";
+import FastLaneCard from "@/components/parks/attraction-detail/fast-lane-card";
 import PoiFacts, {
   factsFitInStrip,
   poiFactStats,
@@ -225,6 +226,8 @@ export default function ShowDetailDialog({
               {/* Peur et prix d'une maison hantée, quand le bandeau est
                   plein — rien sinon. */}
               {!factsInStrip && <PoiFacts facts={facts} />}
+              {/* Tokyo vend aussi des places de spectacle en Premier Access. */}
+              {target.fastLane && <FastLaneCard fastLane={target.fastLane} />}
               {/* Un spectacle d'événement SANS séance publiée (les maisons de
                   Bellewaerde) : ni grille ni rappel, qui diraient « plus de
                   représentation aujourd'hui » — faux, on n'en sait rien. */}

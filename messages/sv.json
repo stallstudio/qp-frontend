@@ -114,6 +114,11 @@
     "noSchedule": "Parken publicerar inga tider för den här attraktionen.",
     "unscheduledTitle": "Tider inte publicerade"
   },
+  "fastLane": {
+    "single": "Gå före i kön · en åktur",
+    "dayPasses": "Dagspass",
+    "from": "från {price}"
+  },
   "poiFacts": {
     "fearLevel": "Skräcknivå",
     "fearLevelValue": "{level} av 5",

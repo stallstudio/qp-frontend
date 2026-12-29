@@ -103,6 +103,7 @@ export default function PoiHoursTable({
       menus: item.menus,
       fearLevel: item.fearLevel,
       price: item.price,
+      fastLane: item.fastLane,
     };
   }, [detailPoiId, waitTimes, items]);
 

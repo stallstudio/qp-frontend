@@ -114,6 +114,11 @@
     "noSchedule": "Het park publiceert geen tijden voor deze attractie.",
     "unscheduledTitle": "Tijden niet gepubliceerd"
   },
+  "fastLane": {
+    "single": "Voorrang · één rit",
+    "dayPasses": "Dagpassen",
+    "from": "vanaf {price}"
+  },
   "poiFacts": {
     "fearLevel": "Schrikniveau",
     "fearLevelValue": "{level} van 5",

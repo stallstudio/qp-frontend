@@ -114,6 +114,11 @@
     "noSchedule": "乐园未公布此项目的时间。",
     "unscheduledTitle": "时间未公布"
   },
+  "fastLane": {
+    "single": "快速通道 · 单次",
+    "dayPasses": "全天通行证",
+    "from": "{price}起"
+  },
   "poiFacts": {
     "fearLevel": "恐怖等级",
     "fearLevelValue": "{level}/5",

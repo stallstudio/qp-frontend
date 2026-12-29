@@ -830,6 +830,23 @@ popup — celui d'un spectacle sans panneau de séances ni de rappel, qui diraie
   catalogue reste attachée à l'édition passée. Pendant une même édition, en
   revanche, une maison retirée en cours de route reste listée.
 
+### Coupe-file : prix et vignette (`attraction-detail/fast-lane-card.tsx`)
+
+`WaitTime.fastLane` (`{ price, currency }`, champ ABSENT sans prix) : le prix d'UN
+passage. À ne pas confondre avec `price`, prix d'ACCÈS.
+
+- **La source publie la file** (`isFastLaneQueue` : `fastlane`, ou une file au même
+  nom, comme Disney Premier Access à Paris) : la vignette est dans SON popup, jamais
+  dans celui de l'attraction.
+- **Elle n'en publie pas** (boutiques Qsmart d'Europe) : la vignette va dans le
+  popup de l'attraction.
+- **Jamais de prix dans la liste** (décision du 2026-12-29) : au clic seulement.
+- Le nom vient des réglages du parc (`queueTypeLabels.fastlane`), par
+  `FastLaneProvider` ; à défaut « Fastlane ».
+- `formatPrice` suit la langue de la page : « 12 $ » en français, « $12 » en anglais.
+- `passes` (pass journée, repliés) : la carte sait les montrer, l'API n'en rend
+  pas encore.
+
 ### Peur et prix des maisons hantées (`lib/poi-facts.ts`, `attraction-detail/poi-facts.tsx`)
 
 `additionalData.fearLevel` (1 à 5) et `additionalData.price`, écrits par le

@@ -114,6 +114,11 @@
     "noSchedule": "O parque não publica horários para esta atração.",
     "unscheduledTitle": "Horários não publicados"
   },
+  "fastLane": {
+    "single": "Fura-filas · um acesso",
+    "dayPasses": "Passes de um dia",
+    "from": "desde {price}"
+  },
   "poiFacts": {
     "fearLevel": "Nível de medo",
     "fearLevelValue": "{level} de 5",

@@ -114,6 +114,11 @@
     "noSchedule": "공원에서 이 어트랙션의 시간을 공개하지 않습니다.",
     "unscheduledTitle": "시간 미공개"
   },
+  "fastLane": {
+    "single": "우선 입장 · 1회",
+    "dayPasses": "종일권",
+    "from": "{price}부터"
+  },
   "poiFacts": {
     "fearLevel": "공포 단계",
     "fearLevelValue": "5단계 중 {level}",

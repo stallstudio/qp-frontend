@@ -27,6 +27,31 @@ export type PoiPrice = {
   extendedClosesFrom: string | null;
 };
 
+/**
+ * Prix du COUPE-FILE d'une attraction, à l'unité. Rien à voir avec `PoiPrice`,
+ * qui est un prix d'ACCÈS : Toutatis est compris dans le billet, c'est sa file
+ * rapide qui coûte 12 €.
+ */
+export type FastLanePrice = {
+  price: number;
+  /** Code ISO 4217 — « EUR ». */
+  currency: string;
+};
+
+/**
+ * « 6,50 € », « 8 € » : pas de décimales inutiles sur un prix rond, et le
+ * symbole court — « 12 $ », pas « 12 $US » : on lit la page d'UN parc.
+ */
+export function formatPrice(amount: number, currency: string, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
 const CLOCK = /^(\d{2}):([0-5]\d)$/;
 
 /** « 22:00 » → 1 320 ; « 25:00 » → 1 500. `null` si illisible. */

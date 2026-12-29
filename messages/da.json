@@ -114,6 +114,11 @@
     "noSchedule": "Parken offentliggør ikke tider for denne attraktion.",
     "unscheduledTitle": "Tider ikke offentliggjort"
   },
+  "fastLane": {
+    "single": "Spring køen over · én tur",
+    "dayPasses": "Dagspas",
+    "from": "fra {price}"
+  },
   "poiFacts": {
     "fearLevel": "Uhyggeniveau",
     "fearLevelValue": "{level} ud af 5",

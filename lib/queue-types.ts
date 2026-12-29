@@ -54,3 +54,18 @@ export function getQueueLabel(
   }
   return queueType.charAt(0).toUpperCase() + queueType.slice(1);
 }
+
+/**
+ * La file COUPE-FILE d'une attraction, quand la source en publie une : `fastlane`,
+ * ou une file à créneaux que le parc nomme comme son coupe-file (Disney Premier
+ * Access à Paris). Une file virtuelle gratuite (VirtualLine d'Europa-Park) n'a pas
+ * ce nom : elle n'en est pas une.
+ */
+export function isFastLaneQueue(
+  queueType: string,
+  queueTypeLabels?: Record<string, string> | null,
+): boolean {
+  if (queueType === "fastlane") return true;
+  const name = queueTypeLabels?.fastlane;
+  return Boolean(name) && queueTypeLabels?.[queueType] === name;
+}

@@ -114,6 +114,11 @@
     "noSchedule": "Park nie publikuje godzin dla tej atrakcji.",
     "unscheduledTitle": "Godziny nieopublikowane"
   },
+  "fastLane": {
+    "single": "Bez kolejki · jeden przejazd",
+    "dayPasses": "Karnety całodniowe",
+    "from": "od {price}"
+  },
   "poiFacts": {
     "fearLevel": "Poziom strachu",
     "fearLevelValue": "{level} na 5",

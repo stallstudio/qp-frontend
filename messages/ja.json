@@ -114,6 +114,11 @@
     "noSchedule": "パークはこのアトラクションの時間を公開していません。",
     "unscheduledTitle": "時間未公開"
   },
+  "fastLane": {
+    "single": "優先入場・1回分",
+    "dayPasses": "1日パス",
+    "from": "{price}から"
+  },
   "poiFacts": {
     "fearLevel": "怖さレベル",
     "fearLevelValue": "5段階中{level}",

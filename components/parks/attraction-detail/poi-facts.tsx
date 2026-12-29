@@ -3,19 +3,9 @@
 import { Skull } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { priceForToday, type PoiPrice } from "@/lib/poi-facts";
+import { formatPrice, priceForToday, type PoiPrice } from "@/lib/poi-facts";
 import { useParkCloseMinutes } from "@/components/parks/poi-hours-context";
 import { Stat, STAT_STRIP_MAX_CELLS } from "./live-stats";
-
-/** « 6,50 € », « 8 € » : pas de décimales inutiles sur un prix rond. */
-function formatPrice(amount: number, currency: string, locale: string): string {
-  return new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
 
 /** La peur et le prix du jour d'une maison hantée, déjà mis en mots. */
 export type PoiFactValues = {

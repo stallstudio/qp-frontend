@@ -114,6 +114,11 @@
     "noSchedule": "Парк не публикует расписание для этого аттракциона.",
     "unscheduledTitle": "Расписание не опубликовано"
   },
+  "fastLane": {
+    "single": "Без очереди · один проход",
+    "dayPasses": "Пропуска на день",
+    "from": "от {price}"
+  },
   "poiFacts": {
     "fearLevel": "Уровень страха",
     "fearLevelValue": "{level} из 5",

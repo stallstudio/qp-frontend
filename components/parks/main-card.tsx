@@ -37,6 +37,7 @@ import PoiStatusTable from "./poi-status-table";
 import PoiHoursTable from "./poi-hours-table";
 import { PoiHoursProvider } from "./poi-hours-context";
 import { TimedKindsProvider } from "./timed-kinds-context";
+import { FastLaneProvider } from "./fast-lane-context";
 import { parkCloseMinutes } from "@/lib/poi-facts";
 import EventCard from "./event-card";
 import FamilySwitcher from "./family-switcher";
@@ -378,6 +379,15 @@ export default function MainCard({
   const timedKinds = useMemo(
     () => new Set(park.timedKinds ?? []),
     [park.timedKinds],
+  );
+
+  // Et ce que le parc dit de son coupe-file (voir `FastLaneProvider`).
+  const fastLane = useMemo(
+    () => ({
+      queueTypeLabels: park.queueTypeLabels ?? null,
+      passes: null,
+    }),
+    [park.queueTypeLabels],
   );
 
   const parkDate = park.openingHours?.[0]?.date ?? null;
@@ -1076,7 +1086,9 @@ export default function MainCard({
   // ouvre : les heures du jour et les familles qui ont des alertes.
   const popupContext = (children: React.ReactNode) => (
     <PoiHoursProvider value={hoursContext}>
-      <TimedKindsProvider value={timedKinds}>{children}</TimedKindsProvider>
+      <TimedKindsProvider value={timedKinds}>
+        <FastLaneProvider value={fastLane}>{children}</FastLaneProvider>
+      </TimedKindsProvider>
     </PoiHoursProvider>
   );
 
