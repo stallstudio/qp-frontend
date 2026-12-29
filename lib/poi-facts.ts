@@ -38,6 +38,12 @@ export type FastLanePrice = {
   currency: string;
 };
 
+/** Les pass journée du coupe-file d'un parc : « Or », 35. */
+export type FastLanePasses = {
+  currency: string;
+  items: { name: string; price: number }[];
+};
+
 /**
  * « 6,50 € », « 8 € » : pas de décimales inutiles sur un prix rond, et le
  * symbole court — « 12 $ », pas « 12 $US » : on lit la page d'UN parc.

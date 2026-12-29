@@ -3,6 +3,7 @@ import { OpeningHour } from "./openingHour";
 import { ParkEventDto } from "./parkEvent";
 import { ShowTime } from "./show";
 import type { PoiHours } from "./poiHours";
+import type { FastLanePasses } from "@/lib/poi-facts";
 import type { PoiKind } from "@/lib/poi-kinds";
 import { WaitTime } from "./waitTime";
 
@@ -27,6 +28,8 @@ export type ParkLiveData = {
   timezone: string;
   cover: CoverImage[] | null;
   queueTypeLabels: Record<string, string> | null;
+  /** Pass journée du coupe-file. Absent d'une API plus ancienne. */
+  fastLanePasses?: FastLanePasses | null;
   openingHours: OpeningHour[];
   waitTimes: WaitTime[];
   shows: ShowTime[];

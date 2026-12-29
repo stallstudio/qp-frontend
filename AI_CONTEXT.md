@@ -844,8 +844,8 @@ passage. À ne pas confondre avec `price`, prix d'ACCÈS.
 - Le nom vient des réglages du parc (`queueTypeLabels.fastlane`), par
   `FastLaneProvider` ; à défaut « Fastlane ».
 - `formatPrice` suit la langue de la page : « 12 $ » en français, « $12 » en anglais.
-- `passes` (pass journée, repliés) : la carte sait les montrer, l'API n'en rend
-  pas encore.
+- Pass journée (`ParkLiveData.fastLanePasses`) : une ligne repliée au bas de la
+  vignette, donc seulement là où une attraction a un prix à l'unité.
 
 ### Peur et prix des maisons hantées (`lib/poi-facts.ts`, `attraction-detail/poi-facts.tsx`)
 

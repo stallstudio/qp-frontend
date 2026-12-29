@@ -1,15 +1,13 @@
 "use client";
 
 import { createContext, useContext } from "react";
-
-/** Un pass coupe-file valable la journée : « Or », 35. */
-export type FastLanePass = { name: string; price: number };
+import type { FastLanePasses } from "@/lib/poi-facts";
 
 type FastLaneContextValue = {
   /** Les noms des files dans ce parc : `fastlane` → « Filotomatix ». */
   queueTypeLabels: Record<string, string> | null;
   /** Les pass journée du parc. */
-  passes: { currency: string; items: FastLanePass[] } | null;
+  passes: FastLanePasses | null;
 };
 
 /**

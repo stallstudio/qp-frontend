@@ -385,9 +385,9 @@ export default function MainCard({
   const fastLane = useMemo(
     () => ({
       queueTypeLabels: park.queueTypeLabels ?? null,
-      passes: null,
+      passes: park.fastLanePasses ?? null,
     }),
-    [park.queueTypeLabels],
+    [park.queueTypeLabels, park.fastLanePasses],
   );
 
   const parkDate = park.openingHours?.[0]?.date ?? null;
