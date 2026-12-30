@@ -171,6 +171,7 @@ export default function ParkHeader({ park, coverSeed }: ParkHeaderProps) {
                 <ParkOpeningHours
                   timezone={park.timezone}
                   openingHours={park.openingHours}
+                  events={park.events ?? []}
                 />
                 {/* « Actuellement : 17:52 • ☀ 32°C » — l'heure sur place et la
                     météo décrivent le MÊME instant, elles tiennent donc sur une
