@@ -27,9 +27,10 @@ const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 type ParkHeaderProps = {
   park: ParkLiveData;
+  coverSeed: number;
 };
 
-export default function ParkHeader({ park }: ParkHeaderProps) {
+export default function ParkHeader({ park, coverSeed }: ParkHeaderProps) {
   const t = useTranslations("parkPage");
   const tFav = useTranslations("favorites");
   const [scrollY, setScrollY] = useState(0);
@@ -125,9 +126,10 @@ export default function ParkHeader({ park }: ParkHeaderProps) {
             style={{ height: `${cardHeight}px` }}
           >
             <ParkCoverImage
-              parkIdentifier={park.identifier}
+              key={park.identifier}
               parkName={park.name}
               coverUrls={park.cover}
+              coverSeed={coverSeed}
               imageScale={imageScale}
             />
             <div className="absolute inset-0 z-0 bg-linear-to-r from-black/80 via-black/45 to-black/20" />

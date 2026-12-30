@@ -29,12 +29,15 @@ export default function ParkPageClient({
   parkIdentifier,
   initialData,
   initialRideId = null,
+  coverSeed,
 }: {
   parkIdentifier: string;
   initialData: ParkLiveData | null;
   // Lien profond `/park/{parc}/ride/{slug}` : attraction dont le popup doit être
   // ouvert d'emblée (notification push, lien partagé).
   initialRideId?: number | null;
+  // Tiré par la page, côté serveur : voir `ParkCoverImage`.
+  coverSeed: number;
 }) {
   const t = useTranslations("errors");
   // Les noms des POI viennent traduits de l'API, dans la langue de la page.
@@ -112,7 +115,7 @@ export default function ParkPageClient({
   return (
     <div className={PARK_PAGE_SHELL}>
       <main className="flex-1 flex flex-col gap-1 mt-4">
-        <ParkHeader park={parkData} />
+        <ParkHeader park={parkData} coverSeed={coverSeed} />
         <MainCard
           park={parkData}
           initialRideId={initialRideId}

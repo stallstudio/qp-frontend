@@ -142,6 +142,7 @@ export default async function ParkPage({
       {/* `initialData` null = API injoignable : le client réessaie et affiche
           son squelette, comme avant le passage en rendu serveur. */}
       <ParkPageClient
+        coverSeed={Math.random()}
         parkIdentifier={identifier}
         initialData={live.status === "ok" ? live.data : null}
       />

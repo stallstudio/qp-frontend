@@ -176,6 +176,7 @@ export default async function RideDeepLinkPage({
         />
       )}
       <ParkPageClient
+        coverSeed={Math.random()}
         parkIdentifier={park.identifier}
         initialData={live.status === "ok" ? live.data : null}
         initialRideId={ride.id}
