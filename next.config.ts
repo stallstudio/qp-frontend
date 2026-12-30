@@ -94,7 +94,11 @@ const nextConfig: NextConfig = {
     // les variantes optimisées 7 jours au lieu du défaut (60 s), ce qui évite de
     // re-télécharger et ré-encoder la même image en boucle.
     minimumCacheTTL: 60 * 60 * 24 * 7,
-    formats: ["image/avif", "image/webp"],
+    // ⚠️ **WebP seul, pas d'AVIF.** L'image est convertie à la PREMIÈRE demande
+    // de chaque taille, pendant que le visiteur attend. Mesuré en production le
+    // 2026-12-30 sur des bannières de parc : 0,5 à 0,8 s en AVIF, 0,2 à 0,3 s en
+    // WebP, pour un fichier à peine plus lourd.
+    formats: ["image/webp"],
     // Aucune image SVG distante n'est attendue : les refuser ferme un vecteur
     // d'injection (un SVG peut embarquer du script).
     dangerouslyAllowSVG: false,

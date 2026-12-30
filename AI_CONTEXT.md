@@ -1318,6 +1318,12 @@ c'est délibéré, la corriger demanderait de séparer « horaires pour l'état 
   historique). `BUILTIN_IMAGE_HOSTS` dans `next.config.ts` porte les hôtes imposés
   par le code (avatars Google) : les oublier casserait toutes les photos de
   profil.
+  ⚠️ **Lenteur = première demande, pas le CDN** (mesuré le 2026-12-30) : R2 répond
+  en 0,1 à 0,3 s, mais chaque taille est convertie à la première visite, puis
+  servie du cache en 0,1 s. D'où WebP seul (l'AVIF doublait l'attente). Ce cache
+  est `/app/.next/cache`, DANS le conteneur : sans volume Dokploy, chaque
+  déploiement le vide. `cover-image.tsx` ne demande que l'image optimisée,
+  jamais l'original.
 - **Proxy d'images** (`lib/image-proxy.ts` + `app/api/image/route.ts`) : les
   bannières de parc passent par notre domaine, signées (HMAC dérivé
   d'`AUTH_SECRET`), pour éviter une liste d'hôtes qui se périme à chaque parc.

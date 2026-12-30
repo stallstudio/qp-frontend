@@ -19,20 +19,17 @@ export default function ParkCoverImage({
   coverUrls,
   imageScale,
 }: ParkCoverImageProps) {
-  const [selectedCover, setSelectedCover] = useState<CoverImage>({
-    url: DEFAULT_COVER,
-    credit: null,
-  });
+  // `null` tant que la bannière n'est pas choisie (l'ordre de rotation vit dans
+  // `localStorage`, lisible seulement après l'hydratation), ou s'il n'y en a pas.
+  const [selectedCover, setSelectedCover] = useState<CoverImage | null>(null);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
-  const [isRealImageReady, setIsRealImageReady] = useState(false);
   const hasProcessedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (hasProcessedRef.current === parkIdentifier) return;
 
     if (!coverUrls || coverUrls.length === 0) {
-      setSelectedCover({ url: DEFAULT_COVER, credit: null });
-      setIsImageLoaded(true);
+      setSelectedCover(null);
     } else {
       let allIndexes: Record<string, number> = {};
 
@@ -57,38 +54,29 @@ export default function ParkCoverImage({
     hasProcessedRef.current = parkIdentifier;
   }, [coverUrls, parkIdentifier]);
 
-  useEffect(() => {
-    if (selectedCover.url === DEFAULT_COVER) {
-      setIsRealImageReady(true);
-      return;
-    }
-
-    setIsRealImageReady(false);
-    const img = document.createElement("img");
-    img.src = selectedCover.url;
-    img.onload = () => setIsRealImageReady(true);
-    img.onerror = () => setIsRealImageReady(true);
-  }, [selectedCover]);
-
-  const showDefaultCover =
-    !isImageLoaded || !isRealImageReady || selectedCover.url === DEFAULT_COVER;
+  // ⚠️ **Seule l'image OPTIMISÉE est demandée, jamais l'original.** Ce composant
+  // téléchargeait aussi le fichier d'origine du CDN (300 à 900 Ko) et attendait
+  // sa fin pour révéler la bannière, puis préchargeait deux autres originaux que
+  // la page n'affiche jamais sous cette URL.
+  const showDefaultCover = !selectedCover || !isImageLoaded;
 
   return (
     <>
-      <Image
-        src={selectedCover.url}
-        alt={parkName}
-        fill
-        sizes="(max-width: 896px) 100vw, 896px"
-        className="absolute inset-0 object-cover"
-        style={{
-          transform: `scale(${imageScale})`,
-        }}
-        fetchPriority="high"
-        loading="eager"
-        onLoad={() => setIsImageLoaded(true)}
-        priority
-      />
+      {selectedCover && (
+        <Image
+          key={selectedCover.url}
+          src={selectedCover.url}
+          alt={parkName}
+          fill
+          sizes="(max-width: 896px) 100vw, 896px"
+          className="absolute inset-0 object-cover"
+          style={{
+            transform: `scale(${imageScale})`,
+          }}
+          onLoad={() => setIsImageLoaded(true)}
+          priority
+        />
+      )}
 
       <Image
         src={DEFAULT_COVER}
@@ -111,23 +99,12 @@ export default function ParkCoverImage({
           fermeture et lui volait ses clics. Rien ne le recouvre ICI aujourd'hui,
           mais les deux crédits sont censés rester identiques — et le prochain
           bouton posé dans ce coin retrouverait le même piège. */}
-      {selectedCover.credit && (
+      {selectedCover?.credit && (
         <div className="pointer-events-none absolute top-3 right-4 z-50">
           <span className="text-[10px] text-white/60">
             © {selectedCover.credit}
           </span>
         </div>
-      )}
-
-      {coverUrls && coverUrls.length > 1 && (
-        <>
-          {coverUrls
-            .filter((c) => c.url !== selectedCover.url)
-            .slice(0, 2)
-            .map((c, idx) => (
-              <link key={idx} rel="prefetch" href={c.url} as="image" />
-            ))}
-        </>
       )}
     </>
   );
