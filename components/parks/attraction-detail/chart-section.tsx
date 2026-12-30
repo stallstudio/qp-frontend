@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { DateTime } from "luxon";
 import { ChartLine, Clock, Loader2, TrendingDown, TrendingUp } from "lucide-react";
@@ -111,6 +113,10 @@ export default function ChartSection({
 }: ChartSectionProps) {
   const t = useTranslations("attractionDetail");
   const { is12Hour } = useTimeFormat();
+  const reduceMotion = useReducedMotion();
+  // Hauteur du cadre de chargement, d'où part le repli du message ci-dessous.
+  // `null` : l'historique était déjà là, rien à replier.
+  const [loadingHeight, setLoadingHeight] = useState<number | null>(null);
 
   // ⚠️ UNE hauteur pour le chargement et le graphique (2026-11-07), avec ou sans
   // conseil, note sur une ou deux lignes. Seul le message « rien à tracer » en
@@ -122,7 +128,12 @@ export default function ChartSection({
   // plus basse avec, ou quand la légende passe sur deux lignes.
   if (loading && !data) {
     return (
-      <div className={`${CHART_FRAME} items-center justify-center`}>
+      <div
+        ref={(frame) => {
+          if (frame) setLoadingHeight(frame.offsetHeight);
+        }}
+        className={`${CHART_FRAME} items-center justify-center`}
+      >
         <Loader2 className="size-5 animate-spin text-muted-foreground" />
       </div>
     );
@@ -148,14 +159,25 @@ export default function ChartSection({
       : data && data.today.length > 0
         ? t("chartUnavailable")
         : t("chartEmpty");
-    // La ligne en pointillés de `AlertNotice` : ce qui manque se dit pareil.
+    // La ligne en pointillés de `AlertNotice` : ce qui manque se dit pareil. Le
+    // popup glisse du cadre de chargement jusqu'à elle au lieu de sauter.
     return (
-      <div className={`${ALERT_ROW} border-dashed text-muted-foreground`}>
-        <span className={`${ALERT_ICON_TILE} bg-muted`}>
-          <ChartLine className="size-4" />
-        </span>
-        <p className="min-w-0 flex-1 text-sm">{message}</p>
-      </div>
+      <motion.div
+        initial={
+          loadingHeight === null || reduceMotion
+            ? false
+            : { height: loadingHeight, opacity: 0 }
+        }
+        animate={{ height: "auto", opacity: 1 }}
+        transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+      >
+        <div className={`${ALERT_ROW} border-dashed text-muted-foreground`}>
+          <span className={`${ALERT_ICON_TILE} bg-muted`}>
+            <ChartLine className="size-4" />
+          </span>
+          <p className="min-w-0 flex-1 text-sm">{message}</p>
+        </div>
+      </motion.div>
     );
   }
 
