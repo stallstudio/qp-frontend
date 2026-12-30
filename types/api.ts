@@ -10,6 +10,8 @@ import { WaitTime } from "./waitTime";
 export type CoverImage = {
   url: string;
   credit: string | null;
+  // Aperçu flouté (`data:image/webp`), sur la page d'un parc seulement.
+  blur?: string;
 };
 
 export type ParkWeather = {

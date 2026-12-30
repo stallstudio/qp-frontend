@@ -1341,6 +1341,10 @@ c'est délibéré, la corriger demanderait de séparer « horaires pour l'état 
   est `/app/.next/cache`, DANS le conteneur : sans volume Dokploy, chaque
   déploiement le vide. `cover-image.tsx` ne demande que l'image optimisée,
   jamais l'original.
+  ⚠️ **Aperçu flouté des bannières de parc** (2026-12-30) : `cover[].blur`, une
+  image de 12 px en `data:` calculée par l'admin à l'envoi. La bannière est tirée
+  au sort par la PAGE (`coverSeed`), pas dans le navigateur : c'est ce qui met le
+  bon aperçu et le préchargement dans le HTML.
 - **Proxy d'images** (`lib/image-proxy.ts` + `app/api/image/route.ts`) : les
   bannières de parc passent par notre domaine, signées (HMAC dérivé
   d'`AUTH_SECRET`), pour éviter une liste d'hôtes qui se périme à chaque parc.
