@@ -1,8 +1,8 @@
 import { OpeningHour } from "@/types/openingHour";
+import type { ParkEventDto } from "@/types/parkEvent";
 import {
   CalendarClock,
   CalendarX2,
-  Ghost,
   Lock,
   LucideIcon,
   Maximize2,
@@ -12,9 +12,11 @@ import { DateTime } from "luxon";
 import { useTranslations } from "next-intl";
 import { getLuxonFormat } from "@/lib/utils";
 import { useTimeFormat } from "@/hooks/useTimeFormat";
+import { accentStyle } from "./event-accents";
 
 type ParkOpeningHoursProps = {
   openingHours: OpeningHour[];
+  events: ParkEventDto[];
   timezone: string;
 };
 
@@ -31,10 +33,20 @@ const typeIconMap: Record<string, LucideIcon> = {
   extension: Maximize2,
   private_event: Lock,
   sold_out: CalendarClock,
-  event: Ghost,
 };
 
 const FALLBACK_ICON = CalendarClock;
+
+/**
+ * Une session d'événement porte l'icône de SA carte, plus bas dans la page :
+ * fantôme pour Halloween, cadeau pour Noël, étoiles pour tout le reste (le
+ * Nouvel An de VidantaWorld's BON, qui n'a pas de carte).
+ */
+function iconOf(hour: OpeningHour, events: ParkEventDto[]): LucideIcon {
+  if (hour.type !== "event") return typeIconMap[hour.type] ?? FALLBACK_ICON;
+  const event = events.find((candidate) => candidate.id === hour.eventId);
+  return accentStyle(event?.accent).icon;
+}
 
 const typeOrder: Record<string, number> = {
   standard: 0,
@@ -62,6 +74,7 @@ const formatTime = (
 
 export default function ParkOpeningHours({
   openingHours,
+  events,
   timezone,
 }: ParkOpeningHoursProps) {
   const t = useTranslations("parkPage");
@@ -163,7 +176,7 @@ export default function ParkOpeningHours({
         sortedOpeningHours
           .filter((hour) => hour.openTime && hour.closeTime)
           .map((openingHour, index) => {
-            const Icon = typeIconMap[openingHour.type] ?? FALLBACK_ICON;
+            const Icon = iconOf(openingHour, events);
             // ⚠️ `label` L'EMPORTE sur le libellé traduit du type. C'est ce qui
             // fait dire « Traumatica : 19:00 – 01:00 » plutôt que
             // « Horaires étendus » — le visiteur cherche le nom de l'événement,
