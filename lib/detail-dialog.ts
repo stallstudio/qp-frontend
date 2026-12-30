@@ -12,5 +12,10 @@
 //
 // Le haut : 6 % de l'écran (88dvh de hauteur max laissent 6 % en bas), mais
 // jamais sous l'encoche ni la barre d'état d'une PWA en plein écran.
+//
+// ⚠️ **En sombre, une surface plus claire que la page, et un liseré.** Avec le
+// fond de la page (`bg-background`), le popup n'avait plus de bord : la page
+// assombrie derrière lui est du même noir. Le liseré est un `ring`, pas une
+// `border` : la bannière va jusqu'au bord.
 export const DETAIL_DIALOG_CLASS =
-  "flex max-h-[88dvh] flex-col gap-0 overflow-hidden rounded-4xl border-0 p-0 sm:max-w-md top-[max(6dvh,calc(env(safe-area-inset-top)+0.75rem))] translate-y-0";
+  "flex max-h-[88dvh] flex-col gap-0 overflow-hidden rounded-4xl border-0 p-0 shadow-2xl dark:bg-card dark:ring-1 dark:ring-white/15 sm:max-w-md top-[max(6dvh,calc(env(safe-area-inset-top)+0.75rem))] translate-y-0";

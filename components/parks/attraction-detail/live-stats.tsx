@@ -156,10 +156,15 @@ export default function LiveStats({
           ) : waitMinutes != null ? (
             // Une fourchette (« 10–20 ») prend la taille des autres cases : en
             // 26 px, elle déborde d'une case sur trois d'un téléphone.
+            //
+            // ⚠️ `leading-7` APRÈS la taille : `tailwind-merge` retire un
+            // interligne placé avant elle. La ligne passait à 39 px au lieu de
+            // 28, et l'attente tombait plus bas que l'état et l'heure.
             <span
               className={cn(
-                "leading-7 font-bold tabular-nums whitespace-nowrap",
+                "font-bold tabular-nums whitespace-nowrap",
                 queue.waitRange ? "text-xl" : "text-[26px]",
+                "leading-7",
                 waitTone(waitMinutes),
               )}
             >
@@ -219,9 +224,10 @@ export function StatStrip({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        // `bg-card` et non `bg-background` : en sombre, le fond du popup est
-        // quasi noir, et le bandeau doit s'en détacher en gris très foncé.
-        "grid divide-x divide-border rounded-3xl border bg-card/85 shadow-lg shadow-black/25 backdrop-blur-md",
+        // En sombre, un cran plus clair que le popup (`bg-card`, voir
+        // `DETAIL_DIALOG_CLASS`), avec une bordure plus marquée que
+        // `border-border` : sans quoi le bas du bandeau s'y fond.
+        "grid divide-x divide-border rounded-3xl border bg-card/85 shadow-lg shadow-black/25 backdrop-blur-md dark:divide-white/15 dark:border-white/20 dark:bg-muted/90",
         GRID_COLS[Math.min(count, STAT_STRIP_MAX_CELLS)],
       )}
     >

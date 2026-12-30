@@ -935,6 +935,10 @@ creux prévu s'écarte d'au moins 10 min de l'attente actuelle
 (`chart-section.tsx` → `wait-time-chart.tsx`), et l'alerte réduite à UNE LIGNE
 qui se déplie en carte de réglage (`alert-section.tsx`).
 
+⚠️ **En sombre, trois crans de gris (2026-12-30)** : page, popup (`bg-card` +
+liseré, `DETAIL_DIALOG_CLASS`), bandeau (`bg-muted`). Au même noir que la page,
+le popup n'avait plus de bord.
+
 ⚠️ **L'alerte est AU-DESSUS du graphique**, pas dessous : sur un iPhone, elle
 tombait sous la ligne de flottaison et rien ne disait qu'elle existait. Dans la
 case « État », « En panne » prend sa forme courte (`attractionStatus.downShort`,
