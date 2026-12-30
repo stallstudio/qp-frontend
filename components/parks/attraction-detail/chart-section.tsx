@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { DateTime } from "luxon";
-import { Clock, Loader2, TrendingDown, TrendingUp } from "lucide-react";
+import { ChartLine, Clock, Loader2, TrendingDown, TrendingUp } from "lucide-react";
 import WaitTimeChart from "@/components/parks/wait-time-chart";
 import { ClickableTooltip } from "@/components/ui/clickable-tooltip";
 import { useTimeFormat } from "@/hooks/useTimeFormat";
@@ -11,8 +11,9 @@ import { formatWaitMinutes } from "@/lib/wait-time-cap";
 import { rangeLookup } from "@/lib/wait-range";
 import type { RideHistoryResponse } from "@/types/rideHistory";
 import type { WaitTimeStatus } from "@/types/waitTime";
+import { ALERT_ICON_TILE, ALERT_ROW } from "./alert-section";
 
-// Cadre de hauteur FIXE, commun à tous les états de la section (voir plus bas).
+// Cadre de hauteur FIXE, commun au chargement et au graphique (voir plus bas).
 // Mesuré au 2026-11-07, sur un iPhone en français : en-tête 43 px (la légende
 // passe sous le titre), conseil 59 px (deux lignes), note 33 px, trois écarts
 // de 8 px — 159 px autour de la courbe, qui garde donc 131 px avec un conseil
@@ -111,8 +112,9 @@ export default function ChartSection({
   const t = useTranslations("attractionDetail");
   const { is12Hour } = useTimeFormat();
 
-  // ⚠️ UNE hauteur pour tous les états (2026-11-07) : chargement, message,
-  // graphique avec ou sans conseil, note sur une ou deux lignes. Le popup ne
+  // ⚠️ UNE hauteur pour le chargement et le graphique (2026-11-07), avec ou sans
+  // conseil, note sur une ou deux lignes. Seul le message « rien à tracer » en
+  // sort : centré dans ce cadre, il laissait 290 px de vide (2026-12-30). Le popup ne
   // change donc pas de taille quand l'historique arrive. Avant, l'attente
   // réservait 196 px et le graphique en prenait 220 à 270 : le popup grandissait
   // juste après l'ouverture, et sautait vers le haut tant qu'il était centré.
@@ -146,9 +148,13 @@ export default function ChartSection({
       : data && data.today.length > 0
         ? t("chartUnavailable")
         : t("chartEmpty");
+    // La ligne en pointillés de `AlertNotice` : ce qui manque se dit pareil.
     return (
-      <div className={`${CHART_FRAME} items-center justify-center text-center text-sm text-muted-foreground`}>
-        {message}
+      <div className={`${ALERT_ROW} border-dashed text-muted-foreground`}>
+        <span className={`${ALERT_ICON_TILE} bg-muted`}>
+          <ChartLine className="size-4" />
+        </span>
+        <p className="min-w-0 flex-1 text-sm">{message}</p>
       </div>
     );
   }
